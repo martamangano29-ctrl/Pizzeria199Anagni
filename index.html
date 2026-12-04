@@ -893,9 +893,14 @@ document.addEventListener('DOMContentLoaded', () => {
 📞 Telefono: ${$('#f-phone').value.trim()}
 📝 Note: ${notes || 'Nessuna.'}`;
     const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-    status.textContent = 'Apertura di WhatsApp… Invia il messaggio per completare la richiesta: ti risponderemo per confermare.';
-    const w = window.open(url, '_blank');
-    if (!w) window.location.href = url;
+    status.textContent = 'Apertura di WhatsApp… Invia il messaggio per completare la richiesta: ti risponderemo per confermare. Se WhatsApp non si apre, ';
+    const link = document.createElement('a');
+    link.href = url; link.target = '_blank'; link.rel = 'noopener';
+    link.textContent = 'tocca qui';
+    status.append(link, '.');
+    let w = null;
+    try { w = window.open(url, '_blank'); } catch (err) { w = null; }
+    if (!w) { try { window.location.href = url; } catch (err) { /* resta il link */ } }
   });
 
   /* ===== ANIMAZIONI ===== */
