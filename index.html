@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pizzeria 199 · Anagni | Impasto artigianale in Piazza Cavour</title>
 <meta name="description" content="Pizzeria 199 ad Anagni, Via Vittorio Emanuele 199 (Piazza Cavour). Impasto artigianale e materie prime fresche e selezionate: pizze classiche e sfiziose, fritti, calzoni e dolci. Aperti da giovedì a domenica, 18:00–23:30. Prenota su WhatsApp.">
 <meta name="theme-color" content="#F3E9DC">
@@ -136,83 +136,11 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .facts a{font-weight:700;text-decoration:none;border-bottom:1px solid var(--terra)}
 @media (max-width:759px){.about{left:10px;width:calc(100vw - 20px)}.facts div{grid-template-columns:1fr;gap:.1rem}}
 
-/* =========================================================
-   5. TRACCIA ORIZZONTALE + PANNELLI
-   ========================================================= */
-.track{position:fixed;inset:0;display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-.track::-webkit-scrollbar{display:none}
-@media (hover:none) and (pointer:coarse){.track{scroll-snap-type:x proximity}.snap{scroll-snap-align:start}}
-.panel{flex:none;position:relative;height:100%;padding:calc(var(--hh) + 2vh) var(--gx) calc(var(--fb) + 2vh);display:flex;flex-direction:column;justify-content:center}
-.panel--dark{background:var(--bx-deep);color:var(--cream)}
-.panel--wine{background:var(--bx-wine);color:var(--cream)}
-.panel--beige{background:var(--beige)}
-.panel--sand{background:var(--sand)}
-.scrolly{overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin}
-.js .reveal{opacity:0;transform:translateX(48px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.js .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.bar__hint svg,.flame{animation:none!important}}
-
-/* --- 5.1 HERO / FORNO --- */
-.hero{width:100vw;overflow:hidden;justify-content:flex-start;align-items:center;text-align:center;padding-top:calc(var(--hh) + 3vh)}
-.hero__title{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,7.4vw,7rem);line-height:.92;letter-spacing:-.02em;color:var(--bx-deep);position:relative;z-index:2}
-.hero__title em{color:var(--terra);font-weight:400}
-.hero__sub{margin-top:1rem;position:relative;z-index:2;max-width:34rem;color:var(--bx-wine)}
-.oven{position:absolute;left:50%;bottom:0;height:min(60vh,96vw);aspect-ratio:1000/560;transform:translateX(-50%);z-index:1}
-.oven svg{width:100%;height:100%;display:block;overflow:visible}
-.oven__ring{transform-box:view-box;transform-origin:500px 560px;animation:spin 90s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite alternate}
-.flame:nth-child(2){animation-duration:1.2s;animation-delay:-.4s}
-.flame:nth-child(3){animation-duration:1.9s;animation-delay:-.9s}
-@keyframes flick{to{transform:scaleY(.78) scaleX(1.06)}}
-@media (max-width:759px){.hero{padding-top:calc(var(--hh) + 4vh)}.hero__sub{font-size:.95rem;padding:0 .5rem}}
-
-/* --- 5.2 TITOLI GIGANTI --- */
-.ptitle{min-width:min(100vw,760px);align-items:center;text-align:center;gap:1.4rem}
-.ptitle .giant{font-size:clamp(5rem,24vh,17rem)}
-.ptitle .lead{max-width:44ch}
-.panel--dark .giant,.panel--wine .giant{color:var(--orange)}
-.panel--dark .lead,.panel--wine .lead{color:rgba(243,233,220,.86)}
-.panel--dark .label,.panel--wine .label{color:var(--bronze)}
-@media (max-width:759px){.ptitle{width:100vw;min-width:0}.ptitle .giant{font-size:clamp(3.4rem,21vw,6rem);white-space:normal}.ptitle .lead{font-size:.95rem}}
-
-/* --- 5.3 PRODUZIONE: passaggi --- */
-.steps{flex-direction:row;align-items:center;gap:clamp(14px,1.6vw,24px)}
-.step{flex:none;width:clamp(250px,22vw,310px);height:min(64vh,520px);border:1px solid var(--bronze);border-radius:200px 200px 22px 22px;padding:3.4rem 1.6rem 1.8rem;display:flex;flex-direction:column;background:rgba(243,233,220,.55)}
-.step__n{font-family:var(--serif);font-size:3.4rem;line-height:1;color:var(--terra);font-style:italic}
-.step svg{width:56px;height:56px;color:var(--copper);margin:1.2rem 0 auto}
-.step h3{font-family:var(--serif);font-weight:500;font-size:1.65rem;line-height:1.05;margin:1rem 0 .5rem}
-.step p{font-size:.92rem;color:var(--bx-wine)}
-@media (max-width:759px){.steps{padding-left:7vw;padding-right:7vw;gap:12px}.step{width:80vw;height:min(64svh,470px);padding-top:2.6rem}}
-
-/* --- 5.4 FOTO --- */
-.photo{width:clamp(280px,34vw,520px);padding-left:0;padding-right:0}
-.photo__frame{position:relative;height:100%;border-radius:220px 220px 0 0;overflow:hidden;background:var(--sand)}
-.photo__frame img{position:absolute;inset:0;width:118%;max-width:none;height:100%;object-fit:cover;left:-9%;will-change:transform}
-.photo figcaption{position:absolute;left:1.2rem;bottom:calc(var(--fb) + 3vh);z-index:2;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--cream);text-shadow:0 2px 14px rgba(66,21,33,.6)}
-@media (max-width:759px){.photo{width:88vw;margin:0 6vw}}
-
-/* --- 5.5 SIGNATURE (dispensa) --- */
-.row{flex-direction:row;align-items:center;gap:clamp(16px,2vw,32px)}
-.sig{flex:none;width:clamp(270px,24vw,340px);height:min(72vh,620px);display:flex;flex-direction:column;background:var(--cream);border:1px solid var(--bronze);border-radius:24px;overflow:hidden}
-.sig__img{flex:1;min-height:0;overflow:hidden}
-.sig__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.sig:hover .sig__img img{transform:scale(1.05)}
-.sig figcaption{padding:1rem 1.1rem 1.2rem}
-@media (max-width:759px){.row{padding-left:7vw;padding-right:7vw;gap:12px}.sig{width:80vw;height:min(68svh,560px)}}
-
-/* --- 5.6 MENU COMPLETO --- */
-.menu{justify-content:flex-start;gap:1rem;min-width:100vw}
-.menu__head{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem}
-.menu__head h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1;color:var(--terra);margin-right:.4rem}
+/* card del menu */
 .mtabs{display:flex;flex-wrap:wrap;gap:.35rem}
 .mtab{border:1px solid rgba(120,61,67,.35);background:transparent;border-radius:999px;padding:.5rem .9rem;min-height:40px;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--bx-wine);transition:background-color .2s,color .2s}
 .mtab:hover{border-color:var(--terra)}
 .mtab[aria-selected="true"]{background:var(--orange);border-color:var(--orange);color:var(--bx-deep)}
-.legend-btn{margin-left:auto}
-.mpanels{flex:1;min-height:0;position:relative}
-.mpanel{height:100%}
-.mgrid{display:grid;grid-auto-flow:column;grid-auto-columns:290px;gap:14px;height:100%;align-content:start}
 .dish{background:var(--cream);border:1px solid rgba(184,138,105,.6);border-radius:18px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;overflow:hidden}
 .dish__top{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem}
 .dish__name{font-family:var(--serif);font-weight:600;font-size:1.22rem;line-height:1.12;color:var(--bx-deep)}
@@ -233,63 +161,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .mpanel--short .dish__top{width:100%}
 .dish--sig{border:0;padding:0;background:none}
 .dish--sig .dish__name{font-size:1.5rem}
-.legend{position:absolute;z-index:5;right:0;top:0;width:min(420px,100%);max-height:100%;overflow-y:auto;background:var(--cream);border:1px solid var(--bronze);border-radius:18px;padding:1.1rem 1.2rem;box-shadow:0 24px 50px -20px rgba(66,21,33,.45);overscroll-behavior:contain}
-.legend[hidden]{display:none}
-.legend h3{font-family:var(--serif);font-weight:500;font-size:1.4rem;margin-bottom:.6rem}
-.legend ol{margin:0;padding:0;list-style:none;counter-reset:a}
-.legend li{counter-increment:a;display:grid;grid-template-columns:1.8rem 1fr;gap:.5rem;padding:.42rem 0;border-top:1px solid rgba(184,138,105,.35);font-size:.86rem;color:var(--bx-wine)}
-.legend li::before{content:counter(a);display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--copper);color:var(--cream);font-size:.7rem;font-weight:700}
-.legend__close{position:absolute;top:.6rem;right:.6rem;width:36px;height:36px;border-radius:50%;border:1px solid var(--bronze);background:var(--cream);cursor:pointer;font-size:1.2rem;line-height:1}
-@media (max-width:759px){
-  .menu{width:100vw;min-width:0;padding-bottom:calc(var(--fb) + 1vh)}
-  .menu__head h2{width:100%}
-  .mtab{padding:.42rem .62rem;font-size:.6rem;letter-spacing:.06em;min-height:36px}
-  .legend-btn{margin-left:0}
-  .mpanels{overflow-y:auto;overscroll-behavior-y:contain}
-  .mpanel{height:auto}
-  .mgrid{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr!important;grid-template-rows:none!important;height:auto;gap:10px;padding-bottom:1rem}
-  .legend{position:fixed;left:10px;right:10px;top:calc(var(--hh) + 6px);bottom:calc(var(--fb) + 6px);width:auto;max-height:none}
-}
-
-/* --- 5.7 LA SERATA: foto della sala e galleria --- */
-.strip{flex-direction:row;align-items:center;gap:clamp(14px,1.6vw,24px)}
-.shot{flex:none;height:min(68vh,600px);margin:0;position:relative;border-radius:20px;overflow:hidden;background:var(--bx-wine)}
-.shot img{width:100%;height:100%;object-fit:cover}
-.shot--tall{aspect-ratio:3/4}
-.shot--wide{aspect-ratio:4/3}
-.shot figcaption{position:absolute;left:.9rem;bottom:.9rem;padding:.35rem .75rem;border-radius:999px;background:rgba(66,21,33,.75);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
-.strip__label{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,3vw,2.6rem);color:var(--bronze)}
-@media (max-width:759px){.strip{padding-left:6vw;padding-right:6vw;gap:12px}.shot{height:auto;width:80vw}.shot--wide{width:86vw}.strip__label{font-size:1.5rem}}
-
-/* --- 5.8 COMPOSITORE --- */
-.cmp{width:min(100vw,1280px);flex-direction:row;align-items:center;gap:clamp(20px,4vw,64px)}
-.cmp__stage{flex:none;width:min(46vw,62vh);aspect-ratio:1;position:relative}
-.cmp__stage svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 28px rgba(66,21,33,.28))}
-.cmp__slot{position:absolute;inset:0}
-.cmp__ui{flex:1;min-width:0;display:flex;flex-direction:column;gap:1rem;max-height:100%}
-.cmp__ui h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.6vw,3.4rem);line-height:1;color:var(--terra)}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.chip{-webkit-tap-highlight-color:transparent;border:1px solid rgba(120,61,67,.35);background:var(--cream);border-radius:999px;padding:.45rem .85rem;min-height:40px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--bx-wine);display:inline-flex;align-items:center;gap:.4rem;transition:background-color .2s,color .2s}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--terra));box-shadow:inset 0 0 0 1px rgba(66,21,33,.25)}
-.chip[aria-pressed="true"]{background:var(--bx-deep);color:var(--cream);border-color:var(--bx-deep)}
-.match{border:1px solid var(--bronze);border-radius:18px;padding:1rem 1.1rem;background:var(--cream);font-size:.92rem;color:var(--bx-wine)}
-.match strong{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--bx-deep)}
-.cmp__actions{display:flex;flex-wrap:wrap;gap:.5rem}
-@media (max-width:759px){
-  .cmp{width:100vw;flex-direction:column;justify-content:flex-start;gap:1rem}
-  .cmp__stage{width:min(62vw,30svh)}
-  .cmp__ui{max-height:none;flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;padding-bottom:.5rem;gap:.8rem}
-  .cmp__ui h2{font-size:1.8rem}
-  .chip{font-size:.76rem;padding:.38rem .7rem;min-height:36px}
-}
-
-/* --- 5.9 PRENOTAZIONE --- */
-.book{width:min(100vw,1240px);flex-direction:row;align-items:center;gap:clamp(24px,5vw,80px)}
-.book__intro{flex:1;min-width:0}
-.book__intro .giant{font-size:clamp(3.4rem,10vh,7rem);color:var(--orange);white-space:normal}
-.book__intro .lead{color:rgba(243,233,220,.86);margin-top:1rem;max-width:40ch}
-.form{flex:none;width:min(480px,44vw);max-height:100%;overflow-y:auto;overscroll-behavior-y:contain;background:var(--cream);color:var(--bx-deep);border-radius:24px;border:1px solid var(--bronze);padding:1.4rem 1.5rem;box-shadow:0 40px 80px -30px rgba(20,5,10,.55)}
-.form h3{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.05}
+/* campi del modulo */
 .form .hint{font-size:.82rem;color:var(--bx-warm);margin:.3rem 0 1rem}
 .fields{display:grid;gap:.8rem}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem}
@@ -314,26 +186,117 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .confirm dl div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-top:1px solid rgba(184,138,105,.4)}
 .confirm dt{color:var(--bx-warm)}
 .confirm dd{margin:0;font-weight:600;text-align:right}
-@media (max-width:759px){
-  .book{width:100vw;flex-direction:column;justify-content:flex-start;gap:1rem;overflow-y:auto;overscroll-behavior-y:contain}
-  .book__intro{flex:none}
-  .book__intro .giant{font-size:3rem}
-  .book__intro .lead{font-size:.92rem}
-  .form{width:100%;max-height:none;overflow:visible;padding:1.1rem}
-}
+/* =========================================================
+   5. PALCOSCENICO FISSO + GIOSTRA 3D
+   ========================================================= */
+.stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(70% 60% at 50% 62%,#F7EFE4 0%,var(--cream) 55%,#EADBC7 100%)}
+.dome{position:absolute;left:50%;bottom:var(--dome-b,0);height:var(--dome-h,min(56vh,62vw * .56));aspect-ratio:1000/560;transform:translateX(-50%);pointer-events:none}
+.dome svg{width:100%;height:100%;display:block}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+#gl.dragging{cursor:grabbing}
+.fallback2d{position:absolute;left:50%;top:48%;width:min(46vh,70vw);transform:translate(-50%,-50%);display:none;border-radius:50%;filter:drop-shadow(0 30px 30px rgba(66,21,33,.3))}
+.no-webgl .fallback2d{display:block}
+.loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);transition:opacity .5s}
+.ready .loading{opacity:0;pointer-events:none}
+@media (max-width:759px){.stage{--dome-b:34vh;--dome-h:40vh}}
 
-/* --- 5.10 FOOTER --- */
-.foot{width:min(100vw,620px);justify-content:center;gap:1.4rem}
-.foot .logo{align-items:flex-start;color:var(--cream)}
-.foot .logo b{font-size:2.4rem}
-.foot .logo small{color:var(--bronze)}
-.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;font-size:.92rem;color:rgba(243,233,220,.86)}
-.foot a{text-decoration:none;color:var(--cream);border-bottom:1px solid rgba(184,138,105,.5)}
-.foot a:hover{color:var(--orange)}
-.foot h4{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze);margin-bottom:.4rem}
-.foot__cols{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 2rem}
-.foot__legal{font-size:.76rem;color:rgba(243,233,220,.62);border-top:1px solid rgba(184,138,105,.35);padding-top:.9rem}
-@media (max-width:759px){.foot{width:100vw;justify-content:flex-start;overflow-y:auto;gap:1rem}.foot .logo b{font-size:1.9rem}.foot__cols{gap:1rem}}
+/* --- testo del modello attivo --- */
+.info{position:absolute;z-index:5;left:var(--gx);top:50%;transform:translateY(-50%);width:min(330px,24vw);display:grid;gap:.9rem}
+.info__count{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--copper)}
+.info__count b{font-size:2.4rem;font-weight:500;color:var(--terra)}
+.info h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,4.2vw,4rem);line-height:.95;letter-spacing:-.02em;color:var(--bx-deep)}
+.info h2 em{color:var(--terra)}
+.info p{color:var(--bx-wine);font-size:1rem;line-height:1.6}
+.info__btns{display:flex;flex-wrap:wrap;gap:.5rem}
+.info.swap{animation:swap .55s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(calc(-50% + 14px))}to{opacity:1;transform:translateY(-50%)}}
+.side{position:absolute;z-index:5;right:var(--gx);top:50%;transform:translateY(-50%);display:grid;gap:.9rem;justify-items:end;text-align:right;width:min(260px,22vw)}
+.side p{font-size:.86rem;color:var(--bx-wine)}
+.side .diamond{margin:0}
+.freshness{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.25;color:var(--bx-warm)}
+
+/* --- navigazione della giostra --- */
+.ctrl{position:absolute;z-index:5;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.7rem}
+.dots5{display:flex;gap:.45rem;align-items:center}
+.dots5 button{width:30px;height:30px;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots5 button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(243,233,220,.45);transition:transform .3s,background-color .3s}
+.dots5 button[aria-current="true"]::before{background:var(--orange);transform:scale(1.5)}
+.arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--bx-wine);background:var(--cream);display:grid;place-items:center;cursor:pointer;color:var(--bx-deep)}
+.arrow:hover{background:var(--bx-deep);color:var(--cream)}
+.arrow svg{width:14px;height:14px}
+.stage-hint{position:absolute;z-index:5;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,233,220,.85);white-space:nowrap;transition:opacity .6s;pointer-events:none}
+.stage-hint.off{opacity:0}
+.cmp-open .info,.cmp-open .side,.cmp-open .stage-hint{opacity:0;pointer-events:none;transition:opacity .3s}
+@media (min-width:760px){.cmp-open .menu-fab,.cmp-open .ctrl{opacity:0;pointer-events:none}}
+.menu-fab{position:absolute;z-index:5;right:var(--gx);bottom:calc(18px + env(safe-area-inset-bottom))}
+@media (max-width:759px){
+  .info{left:var(--gx);right:var(--gx);top:auto;bottom:calc(68px + env(safe-area-inset-bottom));transform:none;width:auto;text-align:center;justify-items:center;gap:.5rem}
+  .info.swap{animation:swapm .55s var(--ease)}
+  @keyframes swapm{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .info__count{display:none}
+  .info h2{font-size:clamp(2rem,9vw,2.6rem)}
+  .info p{font-size:.9rem;line-height:1.45;max-width:34ch}
+  .info__btns{justify-content:center}
+  .info__btns .pill{min-height:40px;padding:.5rem .95rem;font-size:.68rem}
+  .side,.menu-fab,.arrow{display:none}
+  .stage-hint{top:calc(var(--hh) + 8px);bottom:auto;color:var(--bx-warm)}
+  .dots5 button::before{background:rgba(120,61,67,.35)}
+  .cmp-open .info,.cmp-open .ctrl{display:none}
+}
+@media (max-width:759px) and (max-height:700px){.info p{display:none}}
+
+/* =========================================================
+   6. PANNELLI LATERALI (menu, compositore) e MODALE
+   ========================================================= */
+.scrim{position:fixed;inset:0;z-index:65;background:rgba(66,21,33,.38);opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:70;top:0;right:0;bottom:0;width:min(600px,100vw);background:var(--cream);border-left:1px solid var(--bronze);box-shadow:-30px 0 60px -30px rgba(66,21,33,.45);display:flex;flex-direction:column;transform:translateX(104%);transition:transform .5s var(--ease);visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sheet__head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem var(--gx) .9rem;border-bottom:1px solid rgba(184,138,105,.45)}
+.sheet__head h2{font-family:var(--serif);font-weight:500;font-size:2rem;line-height:1;color:var(--terra)}
+.x{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--bronze);background:var(--cream);cursor:pointer;font-size:1.5rem;line-height:1;color:var(--bx-deep)}
+.x:hover{background:var(--bx-deep);color:var(--cream)}
+.sheet__body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:1rem var(--gx) 2rem}
+.sheet__intro{font-size:.95rem;color:var(--bx-wine);margin-bottom:1rem}
+.mtabs{display:flex;flex-wrap:wrap;gap:.35rem;position:sticky;top:-1rem;z-index:2;background:var(--cream);padding:.8rem 0 .7rem;margin-top:-.2rem}
+.mgrid{display:grid;gap:10px}
+.allerg{margin:.4rem 0 1rem;border:1px solid var(--bronze);border-radius:16px;background:var(--beige)}
+.allerg summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;min-height:48px}
+.allerg summary::-webkit-details-marker{display:none}
+.allerg summary::after{content:"+";font-size:1.2rem;color:var(--terra);transition:transform .3s}
+.allerg[open] summary::after{transform:rotate(45deg)}
+.allerg ol{margin:0;padding:0 1rem 1rem;list-style:none;counter-reset:a}
+.allerg li{counter-increment:a;display:grid;grid-template-columns:1.8rem 1fr;gap:.5rem;padding:.42rem 0;border-top:1px solid rgba(184,138,105,.35);font-size:.86rem;color:var(--bx-wine)}
+.allerg li::before{content:counter(a);display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--copper);color:var(--cream);font-size:.7rem;font-weight:700}
+.mpanel--short .dish{flex-direction:row;align-items:center}
+/* compositore */
+.sheet--cmp{width:min(440px,100vw)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{-webkit-tap-highlight-color:transparent;border:1px solid rgba(120,61,67,.35);background:var(--cream);border-radius:999px;padding:.45rem .85rem;min-height:40px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--bx-wine);display:inline-flex;align-items:center;gap:.4rem}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--terra));box-shadow:inset 0 0 0 1px rgba(66,21,33,.25)}
+.chip[aria-pressed="true"]{background:var(--bx-deep);color:var(--cream);border-color:var(--bx-deep)}
+.match{border:1px solid var(--bronze);border-radius:16px;padding:.9rem 1rem;background:var(--beige);font-size:.92rem;color:var(--bx-wine);margin:1rem 0}
+.match strong{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--bx-deep)}
+.cmp-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+@media (max-width:759px){
+  .sheet{top:auto;left:0;width:100vw;height:86dvh;border-left:0;border-top:1px solid var(--bronze);border-radius:24px 24px 0 0;transform:translateY(104%)}
+  .sheet--cmp{height:52dvh;width:100vw}
+  .sheet__head{padding:.8rem 1.1rem}
+  .sheet__head h2{font-size:1.6rem}
+  .sheet__body{padding:.6rem 1.1rem 1.6rem}
+  .mtab{padding:.42rem .62rem;font-size:.6rem;letter-spacing:.06em;min-height:36px}
+  .chip{font-size:.76rem;padding:.38rem .7rem;min-height:36px}
+}
+/* modale prenotazione */
+.modal{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0;overflow:hidden}
+.modal::backdrop{background:rgba(66,21,33,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal__wrap{width:100%;height:100%;display:grid;place-items:center;padding:12px}
+.form{position:relative;width:min(520px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;background:var(--cream);color:var(--bx-deep);border-radius:24px;border:1px solid var(--bronze);padding:1.5rem 1.5rem 1.3rem;box-shadow:0 40px 80px -30px rgba(20,5,10,.6)}
+.form .x{position:absolute;top:.8rem;right:.8rem}
+.form h3{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1.05;color:var(--terra);padding-right:3rem}
+.modal[open] .form{animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}.modal[open] .form,.info.swap{animation:none}}
 </style>
 </head>
 <body>
@@ -342,8 +305,8 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   <button class="pill hdr__about" id="aboutBtn" type="button" aria-expanded="false" aria-controls="about">
     <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Chi siamo
   </button>
-  <a class="logo" href="#inizio" data-brand aria-label="Pizzeria 199, torna all'inizio"><b>Pizzeria <span>199</span></b><small>Anagni</small></a>
-  <a class="pill pill--orange hdr__book" href="#prenota"><span class="book-long">Prenota un tavolo</span><span class="book-short">Prenota</span></a>
+  <a class="logo" href="./" aria-label="Pizzeria 199, Anagni"><b data-brand>Pizzeria <span>199</span></b><small>Anagni</small></a>
+  <button class="pill pill--orange hdr__book" id="bookBtn" type="button" aria-haspopup="dialog"><span class="book-long">Prenota un tavolo</span><span class="book-short">Prenota</span></button>
 </header>
 
 <!-- ================= PANNELLO CHI SIAMO ================= -->
@@ -356,9 +319,9 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   <div class="about__body">
     <section role="tabpanel" id="ap-1" aria-labelledby="at-1">
       <h3>Una pizzeria nel centro storico di Anagni</h3>
-      <p>Pizzeria 199 è in Via Vittorio Emanuele, su Piazza Cavour. Lavoriamo un impasto artigianale e scegliamo materie prime fresche: mozzarella e stracciata di bufala, fiori di zucca, porcini, guanciale, friarielli.</p>
-      <p>In carta trovi le pizze classiche e quelle più sfiziose, i calzoni, i fritti da dividere e i dolci, con birra alla spina, vini, drink e amari.</p>
-      <a class="pill" href="#impasto">Scopri l'impasto</a>
+      <p>Pizzeria 199 è in Via Vittorio Emanuele, su Piazza Cavour. Lavoriamo un impasto artigianale, lasciato lievitare <span class="ph">[ore di lievitazione da inserire]</span>, con <span class="ph">[tipo di farine da inserire]</span>.</p>
+      <p>Sopra mettiamo materie prime fresche e selezionate: mozzarella e stracciata di bufala, fiori di zucca, porcini, guanciale, friarielli. In carta ci sono le classiche e le sfiziose, i calzoni, i fritti e i dolci.</p>
+      <button class="pill" type="button" data-open-menu="classiche">Guarda il menu</button>
     </section>
     <section role="tabpanel" id="ap-2" aria-labelledby="at-2" hidden>
       <h3>Dove siamo</h3>
@@ -381,200 +344,104 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
         <!-- DA COMPLETARE: ragione sociale -->
         <div><dt>Ragione sociale</dt><dd><span class="ph">[Ragione Sociale da inserire]</span></dd></div>
         <div><dt>Partita IVA</dt><dd>03340820608</dd></div>
+        <div><dt>Orari</dt><dd>Giovedì – Domenica 18:00 – 23:30</dd></div>
       </dl>
+      <p style="margin-top:1rem;font-size:.78rem">© <span id="year">2026</span> Pizzeria 199</p>
     </section>
   </div>
 </div>
 
-<!-- ================= TRACCIA ORIZZONTALE ================= -->
-<main class="track" id="track" tabindex="-1" aria-label="Contenuto del sito, scorri in orizzontale">
+<!-- ================= PALCOSCENICO (pagina ferma) ================= -->
+<main class="stage" id="stage">
+  <h1 class="sr-only">Pizzeria 199, Anagni: pizza con impasto artigianale e materie prime fresche</h1>
+  <div class="dome" aria-hidden="true">
+    <svg viewBox="0 0 1000 560">
+      <defs><path id="ringPath" d="M500 560 m-396 0 a396 396 0 1 1 792 0 a396 396 0 1 1 -792 0"/>
+        <radialGradient id="dg" cx=".5" cy=".9" r=".8"><stop offset="0" stop-color="#783D43"/><stop offset="1" stop-color="#652A35"/></radialGradient></defs>
+      <path d="M24 560V468C24 214 236 44 500 44S976 214 976 468V560Z" fill="url(#dg)"/>
+      <path d="M60 560V470C60 236 254 82 500 82S940 236 940 470V560" fill="none" stroke="#783D43" stroke-width="2"/>
+      <g id="ringRot"><text font-family="Fraunces, Georgia, serif" font-size="40" font-weight="500" fill="#D66B36" letter-spacing="4"><textPath href="#ringPath" textLength="2470" lengthAdjust="spacing">IMPASTO ARTIGIANALE ◆ MATERIE PRIME FRESCHE ◆ FORNO ◆ PIAZZA CAVOUR ◆ ANAGNI ◆ PIZZERIA 199 ◆</textPath></text></g>
+    </svg>
+  </div>
+  <canvas id="gl" tabindex="0" aria-label="Giostra 3D: pizza, calzone, bibita, dolce e pizza da comporre. Usa le frecce per girarla."></canvas>
+  <img class="fallback2d" src="img/pizza-forno.webp" width="900" height="900" alt="Pizza vista dall'alto">
+  <p class="loading" id="loading">Il forno si sta scaldando…</p>
 
-  <!-- 1. HERO -->
-  <section class="panel hero snap" id="inizio" data-label="Benvenuti" aria-labelledby="h-hero">
-    <p class="label">Anagni · Piazza Cavour</p>
-    <h1 class="hero__title" id="h-hero" style="margin-top:.8rem">La pizza<br>di <em>Piazza Cavour</em></h1>
-    <p class="hero__sub">Impasto artigianale e materie prime fresche, dal forno alla tavola.</p>
-    <div class="oven" aria-hidden="true">
-      <svg viewBox="0 0 1000 560">
-        <defs>
-          <radialGradient id="glow" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#F6B36A"/><stop offset=".45" stop-color="#D66B36"/><stop offset="1" stop-color="#421521"/></radialGradient>
-          <clipPath id="pzClip"><circle cx="500" cy="452" r="104"/></clipPath>
-          <path id="ringPath" d="M500 560 m-396 0 a396 396 0 1 1 792 0 a396 396 0 1 1 -792 0"/>
-        </defs>
-        <path d="M24 560V468C24 214 236 44 500 44S976 214 976 468V560Z" fill="#652A35"/>
-        <path d="M60 560V470C60 236 254 82 500 82S940 236 940 470V560" fill="none" stroke="#783D43" stroke-width="2"/>
-        <g class="oven__ring"><g id="ringScroll">
-          <text font-family="Fraunces, Georgia, serif" font-size="40" font-weight="500" fill="#D66B36" letter-spacing="4"><textPath href="#ringPath" textLength="2470" lengthAdjust="spacing">IMPASTO ARTIGIANALE ◆ MATERIE PRIME FRESCHE ◆ FORNO ◆ PIAZZA CAVOUR ◆ ANAGNI ◆ PIZZERIA 199 ◆</textPath></text>
-        </g></g>
-        <path d="M352 560V440C352 352 418 300 500 300S648 352 648 440V560Z" fill="#421521"/>
-        <path d="M352 560V440C352 352 418 300 500 300S648 352 648 440V560" fill="none" stroke="#B88A69" stroke-width="14" stroke-dasharray="26 6"/>
-        <path d="M372 560V444C372 366 430 322 500 322S628 366 628 444V560Z" fill="url(#glow)"/>
-        <g fill="#F3A15A" opacity=".85">
-          <path class="flame" d="M430 560c-14-30 6-44 14-70 8 26 26 40 14 70Z"/>
-          <path class="flame" d="M552 560c-16-34 8-52 16-80 10 30 28 46 14 80Z"/>
-          <path class="flame" d="M486 560c-10-22 4-32 10-50 6 18 18 28 10 50Z"/>
-        </g>
-        <g id="ovenPizza"><image href="img/pizza-forno.webp" x="396" y="348" width="208" height="208" clip-path="url(#pzClip)"/></g>
-      </svg>
+  <div class="info" id="info" aria-live="polite">
+    <p class="info__count"><b id="infoN">01</b> / 05</p>
+    <h2 id="infoTitle">La <em>pizza</em></h2>
+    <p id="infoText">Impasto artigianale e materie prime fresche, dalle classiche alle sfiziose.</p>
+    <div class="info__btns" id="infoBtns"></div>
+  </div>
+
+  <aside class="side" aria-label="In breve">
+    <span class="diamond" aria-hidden="true"></span>
+    <p class="freshness">Materie prime fresche, impasto fatto da noi.</p>
+    <p>Via Vittorio Emanuele 199<br>Piazza Cavour, Anagni</p>
+    <p>Giovedì – Domenica<br>18:00 – 23:30</p>
+  </aside>
+
+  <p class="stage-hint" id="hint">Scorri, trascina o tocca per far girare</p>
+  <nav class="ctrl" aria-label="Scegli il modello">
+    <button class="arrow" type="button" id="prevBtn" aria-label="Precedente"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2 4 7l5 5"/></svg></button>
+    <div class="dots5" id="dots5"></div>
+    <button class="arrow" type="button" id="nextBtn" aria-label="Successivo"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 2 5 5-5 5"/></svg></button>
+  </nav>
+  <button class="pill pill--dark menu-fab" type="button" data-open-menu="classiche">Menu completo</button>
+</main>
+
+<!-- ================= PANNELLO MENU ================= -->
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="menuSheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+  <div class="sheet__head"><h2 id="menuTitle">Il menu</h2><button class="x" type="button" data-close aria-label="Chiudi il menu">×</button></div>
+  <div class="sheet__body">
+    <p class="sheet__intro">Impasto artigianale e materie prime fresche e selezionate. Tra le card trovi gli allergeni di ogni prodotto: il numero rimanda alla legenda.</p>
+    <details class="allerg">
+      <summary>Legenda allergeni</summary>
+      <ol>
+        <li>Cereali contenenti glutine (grano, segale, orzo, avena, farro, kamut e derivati).</li>
+        <li>Crostacei e prodotti a base di crostacei.</li>
+        <li>Uova e prodotti a base di uova.</li>
+        <li>Pesce e prodotti a base di pesce.</li>
+        <li>Arachidi e prodotti a base di arachidi.</li>
+        <li>Soia e prodotti a base di soia.</li>
+        <li>Latte e prodotti a base di latte (compreso il lattosio).</li>
+        <li>Frutta a guscio (mandorle, nocciole, noci, pistacchi, noci pecan, noci del Brasile, noci macadamia e derivati).</li>
+        <li>Sedano e prodotti a base di sedano.</li>
+        <li>Senape e prodotti a base di senape.</li>
+        <li>Semi di sesamo e prodotti a base di semi di sesamo.</li>
+        <li>Anidride solforosa e solfiti.</li>
+        <li>Lupini e prodotti a base di lupini.</li>
+        <li>Molluschi e prodotti a base di molluschi.</li>
+      </ol>
+    </details>
+    <div class="mtabs" role="tablist" aria-label="Categorie del menu"><button class="mtab" role="tab" id="mt-fritti" aria-controls="mp-fritti" aria-selected="false" tabindex="-1">I Fritti</button><button class="mtab" role="tab" id="mt-classiche" aria-controls="mp-classiche" aria-selected="true" tabindex="0">Le Classiche</button><button class="mtab" role="tab" id="mt-sfiziose" aria-controls="mp-sfiziose" aria-selected="false" tabindex="-1">Le Sfiziose</button><button class="mtab" role="tab" id="mt-calzoni" aria-controls="mp-calzoni" aria-selected="false" tabindex="-1">I Calzoni</button><button class="mtab" role="tab" id="mt-bevande" aria-controls="mp-bevande" aria-selected="false" tabindex="-1">Le Bevande</button><button class="mtab" role="tab" id="mt-drink" aria-controls="mp-drink" aria-selected="false" tabindex="-1">Drink &amp; Wine</button><button class="mtab" role="tab" id="mt-amari" aria-controls="mp-amari" aria-selected="false" tabindex="-1">Amari</button><button class="mtab" role="tab" id="mt-dolci" aria-controls="mp-dolci" aria-selected="false" tabindex="-1">Dolci</button></div>
+    <div class="mpanel" role="tabpanel" id="mp-fritti" aria-labelledby="mt-fritti" hidden><h3 class="sr-only">I Fritti</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Supplì Classico</h4><span class="price">€2,50</span></div><p class="dish__ing">Supplì di riso al pomodoro con cuore di mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Supplì Cacio e Pepe</h4><span class="price">€3,00</span></div><p class="dish__ing">Supplì con crema di cacio e pepe.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Fiori di Zucca</h4><span class="price">€2,50</span></div><p class="dish__ing">Fiore di zucca fritto in pastella con mozzarella e alici.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Patatine Fritte</h4><span class="price">€5,00</span></div></article></div></div><div class="mpanel" role="tabpanel" id="mp-classiche" aria-labelledby="mt-classiche"><h3 class="sr-only">Le Classiche</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Focaccia</h4><span class="price">€5,00</span></div><p class="dish__ing">Olio extravergine d’oliva, sale e rosmarino.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Rossa</h4><span class="price">€6,00</span></div><p class="dish__ing">Pomodoro, olio extravergine d’oliva e origano.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Marinara</h4><span class="price">€7,00</span></div><p class="dish__ing">Pomodoro, aglio, origano e olio al prezzemolo.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Margherita</h4><span class="price">€8,00</span></div><p class="dish__ing">Pomodoro e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Crostino</h4><span class="price">€9,00</span></div><p class="dish__ing">Prosciutto cotto e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Diavola</h4><span class="price">€9,00</span></div><p class="dish__ing">Pomodoro, ventricina e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Napoli</h4><span class="price">€9,00</span></div><p class="dish__ing">Pomodoro, alici e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="4. Pesce"><b>4</b><span>Pesce</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Bufalina</h4><span class="price">€10,00</span></div><p class="dish__ing">Pomodoro, mozzarella di bufala e olio al basilico.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Provola &amp; Speck</h4><span class="price">€10,00</span></div><p class="dish__ing">Provola affumicata, speck e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Fiori &amp; Alici</h4><span class="price">€10,00</span></div><p class="dish__ing">Fiori di zucca, alici e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="4. Pesce"><b>4</b><span>Pesce</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Biancaneve</h4><span class="price">€10,00</span></div><p class="dish__ing">Mozzarella e prosciutto crudo.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Boscaiola</h4><span class="price">€11,00</span></div><p class="dish__ing">Funghi champignon, salsiccia e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Capricciosa</h4><span class="price">€12,00</span></div><p class="dish__ing">Pomodoro, funghi, carciofini, olive, prosciutto crudo e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li><li title="12. Anidride solforosa e solfiti"><b>12</b><span>Solfiti</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Quattro Formaggi</h4><span class="price">€12,00</span></div><p class="dish__ing">Gorgonzola, scamorza, parmigiano, pecorino e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">L’Equilibrista</h4><span class="price">€13,00</span></div><p class="dish__ing">Zucchine, stracchino, pancetta e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Ortolana</h4><span class="price">€13,00</span></div><p class="dish__ing">Peperoni, melanzane, zucchine, patate, cipolla caramellata e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Nuvola Rossa</h4><span class="price">€13,00</span></div><p class="dish__ing">Pomodoro e stracciata di bufala.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">La Verace</h4><span class="price">€13,00</span></div><p class="dish__ing">Friarielli, salsiccia e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Parmigiana</h4><span class="price">€13,00</span></div><p class="dish__ing">Pomodoro, melanzane, parmigiano e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article></div></div><div class="mpanel" role="tabpanel" id="mp-sfiziose" aria-labelledby="mt-sfiziose" hidden><h3 class="sr-only">Le Sfiziose</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Rucola, Bresaola &amp; Grana</h4><span class="price">€14,00</span></div><p class="dish__ing">Rucola, bresaola, grana e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Sua Maestà: Amatriciana</h4><span class="price">€14,00</span></div><p class="dish__ing">Pomodoro, guanciale, pepe nero, pecorino e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Oro Romano: Carbonara</h4><span class="price">€14,00</span></div><p class="dish__ing">Carbocrema, guanciale, pepe nero, pecorino e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">La Favolosa</h4><span class="price">€14,00</span></div><p class="dish__ing">Mortadella, stracciata di bufala, granella di pistacchio e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li><li title="8. Frutta a guscio"><b>8</b><span>Frutta a guscio</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">La Spettinata</h4><span class="price">€14,00</span></div><p class="dish__ing">Fiori di zucca, alici, stracciata, lime, pepe rosa e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="4. Pesce"><b>4</b><span>Pesce</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Porcini &amp; Tartufo</h4><span class="price">€15,00</span></div><p class="dish__ing">Porcini, tartufo e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">La 199</h4><span class="price">€15,00</span></div><p class="dish__ing">Prosciutto crudo, rucola e stracciata di bufala.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">L’Esagerata</h4><span class="price">€16,00</span></div><p class="dish__ing">Porcini, gorgonzola, guanciale e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article></div></div><div class="mpanel" role="tabpanel" id="mp-calzoni" aria-labelledby="mt-calzoni" hidden><h3 class="sr-only">I Calzoni</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Calzone Classico</h4><span class="price">€13,00</span></div><p class="dish__ing">Prosciutto cotto e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Calzone Diavola</h4><span class="price">€13,00</span></div><p class="dish__ing">Pomodoro, ventricina e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Calzone Rustichella</h4><span class="price">€14,00</span></div><p class="dish__ing">Friarielli, salsiccia e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article></div></div><div class="mpanel mpanel--short" role="tabpanel" id="mp-bevande" aria-labelledby="mt-bevande" hidden><h3 class="sr-only">Le Bevande</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Acqua Naturale 1 L</h4><span class="price">€2,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Acqua Frizzante 1 L</h4><span class="price">€2,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Coca-Cola 1 L</h4><span class="price">€4,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Coca-Cola 0,33 L</h4><span class="price">€3,00</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Fanta 0,33 L</h4><span class="price">€3,00</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Birra Bionda alla Spina 0,3 L</h4><span class="price">€3,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Birra Bionda alla Spina 0,5 L</h4><span class="price">€6,00</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">La Dannata (Rossa) 0,33 L</h4><span class="price">€6,00</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">La Valchiria (Doppio Malto) 0,33 L</h4><span class="price">€6,00</span></div></article></div></div><div class="mpanel mpanel--short" role="tabpanel" id="mp-drink" aria-labelledby="mt-drink" hidden><h3 class="sr-only">Drink &amp; Wine</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Prosecco</h4><span class="price">€4,00</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Spritz</h4><span class="price">€5,00</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Gin Lemon / Gin Tonic</h4><span class="price">€5,00</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Ribolla Gialla</h4><span class="price price--multi"><span><small>Calice</small> €5,00</span><span><small>Bottiglia</small> €22,00</span></span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Pinot Grigio</h4><span class="price price--multi"><span><small>Calice</small> €5,00</span><span><small>Bottiglia</small> €20,00</span></span></div></article></div></div><div class="mpanel mpanel--short" role="tabpanel" id="mp-amari" aria-labelledby="mt-amari" hidden><h3 class="sr-only">Amari</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Vecchio Amaro del Capo</h4><span class="price">€3,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Fernet Branca</h4><span class="price">€3,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Jägermeister</h4><span class="price">€3,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Grappa</h4><span class="price">€3,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Limoncello</h4><span class="price">€3,50</span></div></article></div></div><div class="mpanel" role="tabpanel" id="mp-dolci" aria-labelledby="mt-dolci" hidden><h3 class="sr-only">Dolci</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Panna Cotta</h4><span class="price">€5,00</span></div><p class="dish__ing">Varianti:</p><ul class="variants"><li><span>Cioccolato</span><ul class="al al--mini" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li><li title="8. Frutta a guscio"><b>8</b><span>Frutta a guscio</span></li></ul></li><li><span>Caramello</span><ul class="al al--mini" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li><li title="8. Frutta a guscio"><b>8</b><span>Frutta a guscio</span></li></ul></li><li><span>Frutti di Bosco</span><ul class="al al--mini" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li><li title="8. Frutta a guscio"><b>8</b><span>Frutta a guscio</span></li></ul></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Tortino dal Cuore Caldo</h4><span class="price">€5,00</span></div><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Tiramisù</h4><span class="price">€5,00</span></div><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Dolce del Giorno</h4><span class="price price--ask">Chiedi al personale.</span></div></article></div></div>
+  </div>
+</aside>
+
+<!-- ================= PANNELLO COMPOSITORE ================= -->
+<aside class="sheet sheet--cmp" id="cmpSheet" role="dialog" aria-modal="false" aria-labelledby="cmpTitle">
+  <div class="sheet__head"><h2 id="cmpTitle">Componi la tua pizza</h2><button class="x" type="button" data-close aria-label="Chiudi il compositore">×</button></div>
+  <div class="sheet__body">
+    <p class="sheet__intro">Tocca gli ingredienti: la pizza prende forma davanti a te e ti diciamo quale pizza del menu le somiglia di più.</p>
+    <div class="chips" id="chips" role="group" aria-label="Ingredienti"></div>
+    <div class="match" id="match" aria-live="polite"></div>
+    <div class="cmp-actions">
+      <button class="pill" type="button" id="cmpReset">Ricomincia</button>
+      <button class="pill pill--orange" type="button" id="cmpToBook">Prenota con questa nota</button>
     </div>
-  </section>
+  </div>
+</aside>
 
-  <!-- 2. IMPASTO: titolo -->
-  <section class="panel ptitle snap" id="impasto" data-label="L'impasto" aria-labelledby="h-impasto">
-    <p class="label reveal">Produzione</p>
-    <h2 class="giant reveal" id="h-impasto">Impasto</h2>
-    <span class="diamond reveal" aria-hidden="true"></span>
-    <p class="lead reveal">Ogni pizza nasce da un impasto artigianale, preparato da noi e lasciato maturare con calma. Sopra mettiamo materie prime fresche e selezionate: niente scorciatoie, solo ingredienti che conosciamo.</p>
-    <span class="diamond reveal" aria-hidden="true"></span>
-  </section>
-
-  <!-- 3. IMPASTO: i passaggi -->
-  <section class="panel steps" data-label="La lievitazione" aria-label="Dall'impasto al forno">
-    <article class="step snap reveal">
-      <span class="step__n">01</span>
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M28 52V14"/><path d="M28 22c-6-2-9-7-9-12 6 1 9 6 9 12Zm0 0c6-2 9-7 9-12-6 1-9 6-9 12Zm0 10c-6-2-9-7-9-12 6 1 9 6 9 12Zm0 0c6-2 9-7 9-12-6 1-9 6-9 12Zm0 10c-6-2-9-7-9-12 6 1 9 6 9 12Zm0 0c6-2 9-7 9-12-6 1-9 6-9 12Z"/></svg>
-      <h3>La farina</h3>
-      <!-- DA COMPLETARE: tipo di farine -->
-      <p>Usiamo <span class="ph">[tipo di farine da inserire]</span>: la base di tutto.</p>
-    </article>
-    <article class="step snap reveal">
-      <span class="step__n">02</span>
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 26h40c0 12-9 22-20 22S8 38 8 26Z"/><path d="M22 26c0-6 3-10 6-10s6 4 6 10"/><path d="M40 8 30 24"/></svg>
-      <h3>L'impasto</h3>
-      <p>Acqua, farina, lievito e sale, lavorati da noi in pizzeria.</p>
-    </article>
-    <article class="step snap reveal">
-      <span class="step__n">03</span>
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="28" cy="30" r="20"/><path d="M28 18v12l8 5"/><path d="M22 6h12"/></svg>
-      <h3>La lievitazione</h3>
-      <!-- DA COMPLETARE: ore di lievitazione -->
-      <p>L'impasto riposa <span class="ph">[ore di lievitazione da inserire]</span> prima di arrivare al banco.</p>
-    </article>
-    <article class="step snap reveal">
-      <span class="step__n">04</span>
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 46C10 24 26 10 46 10c0 20-14 36-36 36Z"/><path d="M10 46 34 22"/></svg>
-      <h3>I condimenti</h3>
-      <p>Materie prime fresche e selezionate, dal pomodoro alla bufala.</p>
-    </article>
-    <article class="step snap reveal">
-      <span class="step__n">05</span>
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M28 50c-10 0-16-7-16-15 0-10 9-14 10-24 6 4 6 10 6 14 2-3 4-6 4-10 7 5 12 12 12 20 0 8-6 15-16 15Z"/></svg>
-      <h3>Il forno</h3>
-      <p>Pochi minuti di cottura, poi dritta in tavola.</p>
-    </article>
-  </section>
-
-  <!-- 4. FOTO -->
-  <figure class="panel photo snap" data-label="Dal forno">
-    <div class="photo__frame"><img src="img/pizze-coppia.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Due pizze appena sfornate, una rossa con cipolla e una bianca con zucchine" data-px="0.12"></div>
-    <figcaption>Appena sfornate</figcaption>
-  </figure>
-
-  <!-- 5. MENU: titolo -->
-  <section class="panel ptitle panel--beige snap" id="menu" data-label="Il menu" aria-labelledby="h-menu">
-    <p class="label reveal">La dispensa</p>
-    <h2 class="giant reveal" id="h-menu">Menu</h2>
-    <span class="diamond reveal" aria-hidden="true"></span>
-    <p class="lead reveal">Fritti, pizze classiche e sfiziose, calzoni e dolci. Da bere: birra alla spina e in bottiglia, vini al calice o in bottiglia, drink e amari.</p>
-  </section>
-
-  <!-- 6. MENU: le signature -->
-  <section class="panel row panel--beige" data-label="Le nostre preferite" aria-label="Pizze consigliate">
-    <figure class="sig reveal"><div class="sig__img"><img src="img/pizza-spettinata.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Pizza con fiori di zucca, alici e stracciata"></div><figcaption><article class="dish dish--sig"><div class="dish__top"><h4 class="dish__name">La Spettinata</h4><span class="price">€14,00</span></div><p class="dish__ing">Fiori di zucca, alici, stracciata, lime, pepe rosa e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="4. Pesce"><b>4</b><span>Pesce</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article></figcaption></figure><figure class="sig reveal"><div class="sig__img"><img src="img/pizza-la-199.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Pizza con prosciutto crudo, rucola e stracciata di bufala"></div><figcaption><article class="dish dish--sig"><div class="dish__top"><h4 class="dish__name">La 199</h4><span class="price">€15,00</span></div><p class="dish__ing">Prosciutto crudo, rucola e stracciata di bufala.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article></figcaption></figure><figure class="sig reveal"><div class="sig__img"><img src="img/pizza-parmigiana.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Pizza con pomodoro, melanzane e mozzarella"></div><figcaption><article class="dish dish--sig"><div class="dish__top"><h4 class="dish__name">Parmigiana</h4><span class="price">€13,00</span></div><p class="dish__ing">Pomodoro, melanzane, parmigiano e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article></figcaption></figure>
-  </section>
-
-  <!-- 7. MENU COMPLETO -->
-  <section class="panel menu panel--beige snap" id="carta" data-label="La carta" aria-labelledby="h-carta">
-    <div class="menu__head">
-      <h2 id="h-carta">La carta</h2>
-      <div class="mtabs" role="tablist" aria-label="Categorie del menu"><button class="mtab" role="tab" id="mt-fritti" aria-controls="mp-fritti" aria-selected="false" tabindex="-1">I Fritti</button><button class="mtab" role="tab" id="mt-classiche" aria-controls="mp-classiche" aria-selected="true" tabindex="0">Le Classiche</button><button class="mtab" role="tab" id="mt-sfiziose" aria-controls="mp-sfiziose" aria-selected="false" tabindex="-1">Le Sfiziose</button><button class="mtab" role="tab" id="mt-calzoni" aria-controls="mp-calzoni" aria-selected="false" tabindex="-1">I Calzoni</button><button class="mtab" role="tab" id="mt-bevande" aria-controls="mp-bevande" aria-selected="false" tabindex="-1">Le Bevande</button><button class="mtab" role="tab" id="mt-drink" aria-controls="mp-drink" aria-selected="false" tabindex="-1">Drink &amp; Wine</button><button class="mtab" role="tab" id="mt-amari" aria-controls="mp-amari" aria-selected="false" tabindex="-1">Amari</button><button class="mtab" role="tab" id="mt-dolci" aria-controls="mp-dolci" aria-selected="false" tabindex="-1">Dolci</button></div>
-      <button class="pill legend-btn" type="button" id="legendBtn" aria-expanded="false" aria-controls="legend">Legenda allergeni</button>
-    </div>
-    <div class="mpanels" id="mpanels">
-      <div class="mpanel" role="tabpanel" id="mp-fritti" aria-labelledby="mt-fritti" hidden><h3 class="sr-only">I Fritti</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Supplì Classico</h4><span class="price">€2,50</span></div><p class="dish__ing">Supplì di riso al pomodoro con cuore di mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Supplì Cacio e Pepe</h4><span class="price">€3,00</span></div><p class="dish__ing">Supplì con crema di cacio e pepe.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Fiori di Zucca</h4><span class="price">€2,50</span></div><p class="dish__ing">Fiore di zucca fritto in pastella con mozzarella e alici.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Patatine Fritte</h4><span class="price">€5,00</span></div></article></div></div><div class="mpanel" role="tabpanel" id="mp-classiche" aria-labelledby="mt-classiche"><h3 class="sr-only">Le Classiche</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Focaccia</h4><span class="price">€5,00</span></div><p class="dish__ing">Olio extravergine d’oliva, sale e rosmarino.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Rossa</h4><span class="price">€6,00</span></div><p class="dish__ing">Pomodoro, olio extravergine d’oliva e origano.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Marinara</h4><span class="price">€7,00</span></div><p class="dish__ing">Pomodoro, aglio, origano e olio al prezzemolo.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Margherita</h4><span class="price">€8,00</span></div><p class="dish__ing">Pomodoro e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Crostino</h4><span class="price">€9,00</span></div><p class="dish__ing">Prosciutto cotto e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Diavola</h4><span class="price">€9,00</span></div><p class="dish__ing">Pomodoro, ventricina e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Napoli</h4><span class="price">€9,00</span></div><p class="dish__ing">Pomodoro, alici e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="4. Pesce"><b>4</b><span>Pesce</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Bufalina</h4><span class="price">€10,00</span></div><p class="dish__ing">Pomodoro, mozzarella di bufala e olio al basilico.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Provola &amp; Speck</h4><span class="price">€10,00</span></div><p class="dish__ing">Provola affumicata, speck e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Fiori &amp; Alici</h4><span class="price">€10,00</span></div><p class="dish__ing">Fiori di zucca, alici e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="4. Pesce"><b>4</b><span>Pesce</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Biancaneve</h4><span class="price">€10,00</span></div><p class="dish__ing">Mozzarella e prosciutto crudo.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Boscaiola</h4><span class="price">€11,00</span></div><p class="dish__ing">Funghi champignon, salsiccia e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Capricciosa</h4><span class="price">€12,00</span></div><p class="dish__ing">Pomodoro, funghi, carciofini, olive, prosciutto crudo e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li><li title="12. Anidride solforosa e solfiti"><b>12</b><span>Solfiti</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Quattro Formaggi</h4><span class="price">€12,00</span></div><p class="dish__ing">Gorgonzola, scamorza, parmigiano, pecorino e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">L’Equilibrista</h4><span class="price">€13,00</span></div><p class="dish__ing">Zucchine, stracchino, pancetta e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Ortolana</h4><span class="price">€13,00</span></div><p class="dish__ing">Peperoni, melanzane, zucchine, patate, cipolla caramellata e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Nuvola Rossa</h4><span class="price">€13,00</span></div><p class="dish__ing">Pomodoro e stracciata di bufala.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">La Verace</h4><span class="price">€13,00</span></div><p class="dish__ing">Friarielli, salsiccia e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Parmigiana</h4><span class="price">€13,00</span></div><p class="dish__ing">Pomodoro, melanzane, parmigiano e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article></div></div><div class="mpanel" role="tabpanel" id="mp-sfiziose" aria-labelledby="mt-sfiziose" hidden><h3 class="sr-only">Le Sfiziose</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Rucola, Bresaola &amp; Grana</h4><span class="price">€14,00</span></div><p class="dish__ing">Rucola, bresaola, grana e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Sua Maestà: Amatriciana</h4><span class="price">€14,00</span></div><p class="dish__ing">Pomodoro, guanciale, pepe nero, pecorino e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Oro Romano: Carbonara</h4><span class="price">€14,00</span></div><p class="dish__ing">Carbocrema, guanciale, pepe nero, pecorino e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">La Favolosa</h4><span class="price">€14,00</span></div><p class="dish__ing">Mortadella, stracciata di bufala, granella di pistacchio e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li><li title="8. Frutta a guscio"><b>8</b><span>Frutta a guscio</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">La Spettinata</h4><span class="price">€14,00</span></div><p class="dish__ing">Fiori di zucca, alici, stracciata, lime, pepe rosa e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="4. Pesce"><b>4</b><span>Pesce</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Porcini &amp; Tartufo</h4><span class="price">€15,00</span></div><p class="dish__ing">Porcini, tartufo e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">La 199</h4><span class="price">€15,00</span></div><p class="dish__ing">Prosciutto crudo, rucola e stracciata di bufala.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">L’Esagerata</h4><span class="price">€16,00</span></div><p class="dish__ing">Porcini, gorgonzola, guanciale e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article></div></div><div class="mpanel" role="tabpanel" id="mp-calzoni" aria-labelledby="mt-calzoni" hidden><h3 class="sr-only">I Calzoni</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Calzone Classico</h4><span class="price">€13,00</span></div><p class="dish__ing">Prosciutto cotto e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Calzone Diavola</h4><span class="price">€13,00</span></div><p class="dish__ing">Pomodoro, ventricina e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Calzone Rustichella</h4><span class="price">€14,00</span></div><p class="dish__ing">Friarielli, salsiccia e mozzarella.</p><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article></div></div><div class="mpanel mpanel--short" role="tabpanel" id="mp-bevande" aria-labelledby="mt-bevande" hidden><h3 class="sr-only">Le Bevande</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Acqua Naturale 1 L</h4><span class="price">€2,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Acqua Frizzante 1 L</h4><span class="price">€2,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Coca-Cola 1 L</h4><span class="price">€4,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Coca-Cola 0,33 L</h4><span class="price">€3,00</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Fanta 0,33 L</h4><span class="price">€3,00</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Birra Bionda alla Spina 0,3 L</h4><span class="price">€3,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Birra Bionda alla Spina 0,5 L</h4><span class="price">€6,00</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">La Dannata (Rossa) 0,33 L</h4><span class="price">€6,00</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">La Valchiria (Doppio Malto) 0,33 L</h4><span class="price">€6,00</span></div></article></div></div><div class="mpanel mpanel--short" role="tabpanel" id="mp-drink" aria-labelledby="mt-drink" hidden><h3 class="sr-only">Drink &amp; Wine</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Prosecco</h4><span class="price">€4,00</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Spritz</h4><span class="price">€5,00</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Gin Lemon / Gin Tonic</h4><span class="price">€5,00</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Ribolla Gialla</h4><span class="price price--multi"><span><small>Calice</small> €5,00</span><span><small>Bottiglia</small> €22,00</span></span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Pinot Grigio</h4><span class="price price--multi"><span><small>Calice</small> €5,00</span><span><small>Bottiglia</small> €20,00</span></span></div></article></div></div><div class="mpanel mpanel--short" role="tabpanel" id="mp-amari" aria-labelledby="mt-amari" hidden><h3 class="sr-only">Amari</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Vecchio Amaro del Capo</h4><span class="price">€3,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Fernet Branca</h4><span class="price">€3,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Jägermeister</h4><span class="price">€3,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Grappa</h4><span class="price">€3,50</span></div></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Limoncello</h4><span class="price">€3,50</span></div></article></div></div><div class="mpanel" role="tabpanel" id="mp-dolci" aria-labelledby="mt-dolci" hidden><h3 class="sr-only">Dolci</h3><div class="mgrid"><article class="dish"><div class="dish__top"><h4 class="dish__name">Panna Cotta</h4><span class="price">€5,00</span></div><p class="dish__ing">Varianti:</p><ul class="variants"><li><span>Cioccolato</span><ul class="al al--mini" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li><li title="8. Frutta a guscio"><b>8</b><span>Frutta a guscio</span></li></ul></li><li><span>Caramello</span><ul class="al al--mini" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li><li title="8. Frutta a guscio"><b>8</b><span>Frutta a guscio</span></li></ul></li><li><span>Frutti di Bosco</span><ul class="al al--mini" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li><li title="8. Frutta a guscio"><b>8</b><span>Frutta a guscio</span></li></ul></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Tortino dal Cuore Caldo</h4><span class="price">€5,00</span></div><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Tiramisù</h4><span class="price">€5,00</span></div><ul class="al" aria-label="Allergeni"><li title="1. Cereali contenenti glutine"><b>1</b><span>Glutine</span></li><li title="3. Uova"><b>3</b><span>Uova</span></li><li title="7. Latte e derivati, compreso il lattosio"><b>7</b><span>Latte</span></li></ul></article><article class="dish"><div class="dish__top"><h4 class="dish__name">Dolce del Giorno</h4><span class="price price--ask">Chiedi al personale.</span></div></article></div></div>
-      <div class="legend" id="legend" role="dialog" aria-label="Legenda allergeni" hidden>
-        <button class="legend__close" type="button" id="legendClose" aria-label="Chiudi legenda">×</button>
-        <h3>Legenda allergeni</h3>
-        <ol>
-          <li>Cereali contenenti glutine (grano, segale, orzo, avena, farro, kamut e derivati).</li>
-          <li>Crostacei e prodotti a base di crostacei.</li>
-          <li>Uova e prodotti a base di uova.</li>
-          <li>Pesce e prodotti a base di pesce.</li>
-          <li>Arachidi e prodotti a base di arachidi.</li>
-          <li>Soia e prodotti a base di soia.</li>
-          <li>Latte e prodotti a base di latte (compreso il lattosio).</li>
-          <li>Frutta a guscio (mandorle, nocciole, noci, pistacchi, noci pecan, noci del Brasile, noci macadamia e derivati).</li>
-          <li>Sedano e prodotti a base di sedano.</li>
-          <li>Senape e prodotti a base di senape.</li>
-          <li>Semi di sesamo e prodotti a base di semi di sesamo.</li>
-          <li>Anidride solforosa e solfiti.</li>
-          <li>Lupini e prodotti a base di lupini.</li>
-          <li>Molluschi e prodotti a base di molluschi.</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. LA SERATA: titolo -->
-  <section class="panel ptitle panel--dark snap" id="serata" data-label="La serata" data-dark aria-labelledby="h-serata">
-    <p class="label reveal">L'esperienza</p>
-    <h2 class="giant reveal" id="h-serata">La serata</h2>
-    <span class="diamond reveal" aria-hidden="true" style="color:var(--bronze)"></span>
-    <p class="lead reveal">Volte in pietra, travi in legno e luci basse sui tavoli: una sala raccolta nel centro storico. Ci si siede, si sceglie con calma e si aspetta la pizza dal forno. Da giovedì a domenica, dalle 18:00 alle 23:30.</p>
-  </section>
-
-  <!-- 9. LA SALA + DALLA NOSTRA TAVOLA -->
-  <section class="panel strip panel--dark" data-label="La sala" data-dark aria-label="Foto della sala e dei piatti">
-    <span class="strip__label">La sala</span>
-    <figure class="shot shot--wide snap reveal"><img src="img/sala-credenza.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Sala con lampadario in ferro battuto, credenza in legno e tavoli apparecchiati"></figure>
-    <figure class="shot shot--tall snap reveal"><img src="img/sala-arco.webp" width="1291" height="1600" loading="lazy" decoding="async" alt="Sala con arco in pietra e tavoli illuminati da piccole lampade"></figure>
-    <figure class="shot shot--tall snap reveal"><img src="img/sala-arco-scala.webp" width="1291" height="1600" loading="lazy" decoding="async" alt="Sala con arco, scala in legno e tavoli apparecchiati"></figure>
-    <span class="strip__label">Dalla nostra tavola</span>
-    <figure class="shot shot--tall snap reveal"><img src="img/tiramisu.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Tiramisù con cacao in superficie"><figcaption>Tiramisù</figcaption></figure>
-    <figure class="shot shot--tall snap reveal"><img src="img/bruschette.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Tagliere di bruschette con pomodorini, funghi, gorgonzola e rucola"></figure>
-    <figure class="shot shot--tall snap reveal"><img src="img/dolce-chiacchiere.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Dolce fritto con cioccolato e zucchero a velo"></figure>
-  </section>
-
-  <!-- 10. COMPOSITORE -->
-  <section class="panel cmp panel--sand snap" id="compositore" data-label="Componi la tua pizza" aria-labelledby="h-cmp">
-    <div class="cmp__stage">
-      <!-- Slot per il futuro modello 3D: monta qui il canvas/viewer e nascondi #pizza2d.
-           Lo stato arriva da window.PizzaComposer.subscribe(fn) o dall'evento "pizza:change". -->
-      <div class="cmp__slot" id="pizza3d" data-3d-slot></div>
-      <svg id="pizza2d" viewBox="-210 -210 420 420" role="img" aria-label="Anteprima della pizza composta">
-        <defs>
-          <radialGradient id="cCrust" r=".5"><stop offset=".8" stop-color="#EDC995"/><stop offset=".93" stop-color="#C98A4E"/><stop offset="1" stop-color="#9C5F33"/></radialGradient>
-          <radialGradient id="cSauce" r=".5"><stop offset="0" stop-color="#D9653A"/><stop offset="1" stop-color="#B8472A"/></radialGradient>
-        </defs>
-        <circle r="196" fill="url(#cCrust)"/>
-        <circle r="168" fill="#F0D3A4"/>
-        <g id="cmpLayers"></g>
-      </svg>
-    </div>
-    <div class="cmp__ui">
-      <p class="label">Compositore</p>
-      <h2 id="h-cmp">Componi la tua pizza</h2>
-      <p class="lead" style="font-size:.95rem">Scegli gli ingredienti: ti mostriamo la pizza del menu che ci somiglia di più.</p>
-      <div class="chips" id="chips" role="group" aria-label="Ingredienti"></div>
-      <div class="match" id="match" aria-live="polite"></div>
-      <div class="cmp__actions">
-        <button class="pill" type="button" id="cmpReset">Ricomincia</button>
-        <button class="pill pill--dark" type="button" id="cmpToNotes">Aggiungi alle note della prenotazione</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11. PRENOTAZIONE -->
-  <section class="panel book panel--wine snap" id="prenota" data-label="Prenota un tavolo" data-dark aria-labelledby="h-book">
-    <div class="book__intro">
-      <p class="label">Prenotazioni</p>
-      <h2 class="giant" id="h-book">Prenota<br>un tavolo</h2>
-      <p class="lead">Compila il modulo: si aprirà WhatsApp con il messaggio già pronto. La prenotazione è confermata solo quando ti rispondiamo. Preferisci chiamare? <a href="tel:+393896256987" style="font-weight:700;color:var(--cream)">389 625 6987</a></p>
-    </div>
+<!-- ================= MODALE PRENOTAZIONE ================= -->
+<dialog class="modal" id="bookModal" aria-labelledby="bookTitle">
+  <div class="modal__wrap">
     <div class="form">
+      <button class="x" type="button" id="bookClose" aria-label="Chiudi">×</button>
       <form id="bookForm" novalidate>
-        <h3>Richiesta di prenotazione</h3>
-        <p class="hint">I campi con <span style="color:var(--terra);font-weight:700">*</span> sono obbligatori.</p>
+        <h3 id="bookTitle">Prenota un tavolo</h3>
+        <p class="hint">Si aprirà WhatsApp con il messaggio pronto. La prenotazione è confermata solo quando ti rispondiamo. I campi con <span style="color:var(--terra);font-weight:700">*</span> sono obbligatori.</p>
         <div class="fields">
           <div class="two">
             <div class="field" data-f="date"><label for="f-date">Data<span class="req" aria-hidden="true">*</span></label><input id="f-date" type="date" required aria-describedby="e-date"><p class="err" id="e-date" role="alert"></p></div>
@@ -586,7 +453,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
           <div class="field"><label for="f-notes">Note <span class="opt">(facoltativo)</span></label><textarea id="f-notes" placeholder="Seggiolone, intolleranze, occasioni speciali…"></textarea></div>
         </div>
         <button class="pill pill--orange" type="submit">INVIA RICHIESTA SU WHATSAPP</button>
-        <p class="form__legal">La richiesta arriva su WhatsApp al +39 389 625 6897 e non è una prenotazione confermata finché non ti rispondiamo.</p>
+        <p class="form__legal">Oppure chiama il <a href="tel:+393896256987">389 625 6987</a>. Siamo aperti da giovedì a domenica, 18:00 – 23:30.</p>
       </form>
       <div class="confirm" id="confirm" hidden tabindex="-1">
         <span class="diamond"></span>
@@ -597,32 +464,8 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
         <button class="pill" type="button" id="confirmEdit">Modifica la richiesta</button>
       </div>
     </div>
-  </section>
-
-  <!-- 12. FOOTER -->
-  <footer class="panel foot panel--dark snap" data-label="Contatti" data-dark>
-    <a class="logo" href="#inizio" data-brand><b>Pizzeria <span>199</span></b><small>Anagni</small></a>
-    <div class="foot__cols">
-      <div><h4>Dove</h4><ul><li>Via Vittorio Emanuele 199</li><li>Piazza Cavour, 03012 Anagni (FR)</li></ul></div>
-      <div><h4>Orari</h4><ul><li>Giovedì – Domenica</li><li>18:00 – 23:30</li><li>Lun, mar, mer: chiuso</li></ul></div>
-      <div><h4>Contatti</h4><ul><li>Tel. <a href="tel:+393896256987">389 625 6987</a></li><li>WhatsApp <a href="https://wa.me/393896256897" target="_blank" rel="noopener">+39 389 625 6897</a></li><li>Instagram <a href="https://www.instagram.com/pizzeria_199/" target="_blank" rel="noopener">@pizzeria_199</a></li></ul></div>
-      <div><h4>Vai a</h4><ul><li><a href="#impasto">Impasto</a></li><li><a href="#carta">Menu</a></li><li><a href="#serata">La serata</a></li><li><a href="#compositore">Compositore</a></li><li><a href="#prenota">Prenota</a></li></ul></div>
-    </div>
-    <p class="foot__legal">© <span id="year">2026</span> Pizzeria 199 · P. IVA 03340820608 · <span class="ph" style="color:var(--cream)">[Ragione Sociale da inserire]</span></p>
-  </footer>
-</main>
-
-<!-- ================= BARRA INFERIORE ================= -->
-<div class="bar" id="bar">
-  <div class="bar__hint" id="barHint" aria-live="polite"><span id="barLabel">Scorri per scoprire</span><svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 5h20M16 1l4 4-4 4"/></svg></div>
-  <div class="bar__line" aria-hidden="true"><i id="barFill"></i></div>
-  <div class="bar__right">
-    <button class="arrow" type="button" id="prevBtn" aria-label="Sezione precedente"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2 4 7l5 5"/></svg></button>
-    <span class="bar__pct" id="barPct">0%</span>
-    <button class="arrow" type="button" id="nextBtn" aria-label="Sezione successiva"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 2 5 5-5 5"/></svg></button>
   </div>
-</div>
-
+</dialog>
 <script>
 (() => {
 'use strict';
@@ -631,167 +474,221 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
    ========================================================= */
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const mq = (q) => window.matchMedia(q);
 const reduceMotion = () => mq('(prefers-reduced-motion: reduce)').matches;
-const isTouch = () => mq('(hover: none) and (pointer: coarse)').matches;
 const isMobile = () => mq('(max-width: 759px)').matches;
 const WA_NUMBER = '393896256897';
+const root = document.documentElement;
 
 $('#year').textContent = new Date().getFullYear();
 
 /* =========================================================
-   1. SCORRIMENTO ORIZZONTALE
-   - desktop: la rotellina verticale diventa avanzamento orizzontale (con inerzia morbida)
-   - touch: swipe orizzontale nativo + snap; uno swipe verticale porta alla sezione successiva/precedente
-   - le aree interne con scorrimento verticale (menu su mobile, modulo) restano libere
+   1. GIOSTRA: la pagina resta ferma, ruotano i modelli
+   - rotellina / trackpad, trascinamento, swipe, frecce, pallini e tastiera
+   - lo stato è in window.__stage, letto dal modulo 3D a ogni fotogramma
    ========================================================= */
-const HScroll = (() => {
-  const track = $('#track');
-  let target = 0, current = 0, animating = false;
-  const listeners = [];
-  const max = () => track.scrollWidth - track.clientWidth;
+const ITEMS = [
+  { key: 'pizza', title: 'La <em>pizza</em>', text: 'Impasto artigianale e ingredienti freschi: dalle classiche come la Margherita alle sfiziose come La Spettinata.',
+    btns: [['Le classiche', 'menu:classiche', 1], ['Le sfiziose', 'menu:sfiziose']] },
+  { key: 'calzone', title: 'Il <em>calzone</em>', text: 'Chiuso a mezzaluna e cotto in forno. Classico, Diavola o Rustichella con friarielli e salsiccia.',
+    btns: [['I calzoni', 'menu:calzoni', 1], ['I fritti', 'menu:fritti']] },
+  { key: 'bibita', title: 'Da <em>bere</em>', text: 'Birra bionda alla spina, birre artigianali, bibite, vini al calice e amari per chiudere la serata.',
+    btns: [['Bevande', 'menu:bevande', 1], ['Drink & vini', 'menu:drink'], ['Amari', 'menu:amari']] },
+  { key: 'dolce', title: 'Il <em>dolce</em>', text: 'Tiramisù, panna cotta, tortino dal cuore caldo e il dolce del giorno: chiedi al personale cosa c’è stasera.',
+    btns: [['I dolci', 'menu:dolci', 1]] },
+  { key: 'componi', title: 'Componi <em>la tua</em>', text: 'Scegli gli ingredienti e guarda la pizza prendere forma. Ti diciamo quale pizza del menu le somiglia di più.',
+    btns: [['Scegli gli ingredienti', 'cmp', 1]] }
+];
+const N = ITEMS.length;
+const mod = (n) => ((n % N) + N) % N;
 
-  const step = () => {
-    current += (target - current) * 0.11;
-    if (Math.abs(target - current) < 0.5) { current = target; animating = false; }
-    track.scrollLeft = current;
-    if (animating) requestAnimationFrame(step);
+const Stage = (() => {
+  const st = { rot: 0, target: 0, vel: 0, index: 0, dragging: false, overlay: false, tapItem: null };
+  window.__stage = st;
+  const canvas = $('#gl');
+  const info = $('#info'), dotsBox = $('#dots5'), hint = $('#hint'), ring = $('#ringRot');
+  let snapT = 0, current = -1;
+
+  // pallini
+  const dots = ITEMS.map((it, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', `${i + 1} di ${N}: ${it.title.replace(/<[^>]+>/g, '')}`);
+    b.addEventListener('click', () => go(i));
+    dotsBox.append(b); return b;
+  });
+
+  const hideHint = () => hint.classList.add('off');
+  const nudge = (d) => { st.target = Math.round(st.target) + d; hideHint(); };
+  // va all'elemento i scegliendo il verso più corto
+  const go = (i) => { const cur = Math.round(st.target); let d = mod(i - mod(cur)); if (d > N / 2) d -= N; st.target = cur + d; hideHint(); };
+
+  const action = (a) => {
+    if (a === 'cmp') { Sheets.open('cmp'); return; }
+    if (a.startsWith('menu:')) Menu.show(a.slice(5));
+  };
+  const setInfo = (i) => {
+    const it = ITEMS[i];
+    $('#infoN').textContent = String(i + 1).padStart(2, '0');
+    $('#infoTitle').innerHTML = it.title;
+    $('#infoText').textContent = it.text;
+    const box = $('#infoBtns'); box.textContent = '';
+    it.btns.forEach(([label, a, main]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pill' + (main ? ' pill--dark' : '');
+      b.textContent = label; b.addEventListener('click', () => action(a));
+      box.append(b);
+    });
+    dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    if (!reduceMotion()) { info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap'); }
+    root.dataset.item = it.key;
   };
 
-  const to = (x, opts = {}) => {
-    target = clamp(x, 0, max());
-    if (opts.instant || reduceMotion()) { track.scrollLeft = target; current = target; animating = false; return; }
-    if (isTouch()) { track.scrollTo({ left: target, behavior: 'smooth' }); return; }
-    if (!animating) { animating = true; current = track.scrollLeft; requestAnimationFrame(step); }
+  // tocco su un modello (il modulo 3D dice quale): quello davanti apre la sua scheda, gli altri vengono portati davanti
+  st.tapItem = (i) => {
+    if (i < 0) return;
+    if (i === st.index && Math.abs(st.target - st.rot) < 0.05) { const m = ITEMS[i].btns[0][1]; action(m); }
+    else go(i);
   };
 
-  // un elemento (o un suo antenato dentro la traccia) può ancora scorrere in verticale?
-  const canScrollY = (el, dy) => {
-    for (let n = el; n && n !== track && n !== document.body; n = n.parentElement) {
-      if (n.closest && n.closest('.about, .legend')) return true;
-      const oy = getComputedStyle(n).overflowY;
-      if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 1) {
-        if (dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) return true;
-        if (dy < 0 && n.scrollTop > 0) return true;
-      }
-    }
-    return false;
+  // rotellina / trackpad: un colpo di rotella = un modello; il trackpad accumula e poi si aggancia nel verso del gesto
+  let wStart = null, wDir = 0;
+  const wheelSnap = () => {
+    const fr = st.target - Math.floor(st.target);
+    if (fr > 1e-3) st.target = wDir > 0 ? Math.ceil(st.target - 0.12) : Math.floor(st.target + 0.12);
+    else st.target = Math.round(st.target);
+    wStart = null;
   };
-
-  const snapPoints = () => {
-    const sl = track.scrollLeft;
-    return $$('.snap', track).map(el => Math.round(el.getBoundingClientRect().left + sl)).sort((a, b) => a - b);
-  };
-  const next = () => { const sl = track.scrollLeft; const p = snapPoints().find(x => x > sl + 8); to(p ?? max()); };
-  const prev = () => { const sl = track.scrollLeft; const p = snapPoints().reverse().find(x => x < sl - 8); to(p ?? 0); };
-  const toEl = (el, opts) => { if (el) to(el.getBoundingClientRect().left + track.scrollLeft, opts); };
-
-  // rotellina / trackpad
-  track.addEventListener('wheel', (e) => {
-    if (e.ctrlKey) return;
-    const ax = Math.abs(e.deltaX), ay = Math.abs(e.deltaY);
-    if (ay <= ax) { if (animating) { animating = false; } return; } // gesto orizzontale: nativo
-    if (canScrollY(e.target, e.deltaY)) return;
+  window.addEventListener('wheel', (e) => {
+    if (st.overlay || e.ctrlKey) return;
     e.preventDefault();
-    const unit = e.deltaMode === 1 ? 36 : e.deltaMode === 2 ? track.clientWidth : 1;
-    if (!animating) target = track.scrollLeft;
-    to(target + e.deltaY * unit * 1.15);
+    const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (!d) return;
+    const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1;
+    if (wStart === null) wStart = Math.round(st.target);
+    wDir = Math.sign(d);
+    st.target = Math.max(wStart - 2, Math.min(wStart + 2, st.target + Math.max(-0.5, Math.min(0.5, d * unit * 0.0024))));
+    hideHint();
+    clearTimeout(snapT); snapT = setTimeout(wheelSnap, 150);
   }, { passive: false });
 
-  // swipe verticale su touch -> sezione successiva/precedente
-  let t0 = null;
-  track.addEventListener('touchstart', (e) => { const t = e.touches[0]; t0 = { x: t.clientX, y: t.clientY, el: e.target, time: Date.now() }; }, { passive: true });
-  track.addEventListener('touchend', (e) => {
-    if (!t0) return;
-    const t = e.changedTouches[0];
-    const dx = t.clientX - t0.x, dy = t.clientY - t0.y;
-    if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx) * 1.6 && Date.now() - t0.time < 800 && !canScrollY(t0.el, -dy)) {
-      if (!t0.el.closest('input, select, textarea')) (dy < 0 ? next : prev)();
-    }
-    t0 = null;
-  }, { passive: true });
-
-  // tastiera
-  document.addEventListener('keydown', (e) => {
-    if (e.target.closest('input, select, textarea, [role="tablist"], .about, .legend')) return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) { e.preventDefault(); next(); }
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) { e.preventDefault(); prev(); }
-    else if (e.key === 'Home') { e.preventDefault(); to(0); }
-    else if (e.key === 'End') { e.preventDefault(); to(max()); }
+  // trascinamento / swipe (asse dominante: orizzontale o verticale)
+  let p0 = null;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    p0 = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), start: st.target, moved: false, lx: e.clientX, ly: e.clientY, lt: performance.now(), v: 0 };
+    canvas.setPointerCapture(e.pointerId);
   });
-
-  // link interni (#sezione)
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    const id = a.getAttribute('href').slice(1);
-    const el = id && document.getElementById(id);
-    if (!el || !track.contains(el)) return;
-    e.preventDefault();
-    toEl(el);
-    About.close();
+  canvas.addEventListener('pointermove', (e) => {
+    if (!p0 || e.pointerId !== p0.id) return;
+    const dx = e.clientX - p0.x, dy = e.clientY - p0.y;
+    if (!p0.moved && Math.hypot(dx, dy) > 6) { p0.moved = true; st.dragging = true; canvas.classList.add('dragging'); hideHint(); }
+    if (!p0.moved) return;
+    const span = isMobile() ? window.innerWidth * 0.6 : Math.min(window.innerWidth * 0.32, 520);
+    const d = Math.abs(dx) >= Math.abs(dy) ? -dx : dy;
+    st.target = p0.start + d / span;
+    const now = performance.now(), dt = Math.max(1, now - p0.lt);
+    const ld = Math.abs(dx) >= Math.abs(dy) ? -(e.clientX - p0.lx) : (e.clientY - p0.ly);
+    p0.v = 0.7 * p0.v + 0.3 * (ld / span) / dt; p0.lx = e.clientX; p0.ly = e.clientY; p0.lt = now;
   });
-
-  // notifica gli effetti a ogni frame di scorrimento
-  let ticking = false;
-  track.addEventListener('scroll', () => {
-    if (!animating) { target = current = track.scrollLeft; }
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(() => { ticking = false; listeners.forEach(fn => fn(track.scrollLeft, max())); });
-  }, { passive: true });
-  window.addEventListener('resize', () => listeners.forEach(fn => fn(track.scrollLeft, max())));
-
-  $('#nextBtn').addEventListener('click', next);
-  $('#prevBtn').addEventListener('click', prev);
-
-  return { to, toEl, next, prev, onScroll: (fn) => listeners.push(fn), track };
-})();
-
-/* =========================================================
-   2. EFFETTI LEGATI ALLO SCORRIMENTO
-   ========================================================= */
-(() => {
-  const track = HScroll.track;
-  const fill = $('#barFill'), pct = $('#barPct'), label = $('#barLabel');
-  const ring = $('#ringScroll'), pizza = $('#ovenPizza');
-  const panels = $$('[data-label]', track);
-  const px = $$('[data-px]');
-  let lastLabel = '';
-  const update = (sl, max) => {
-    const p = max > 0 ? sl / max : 0;
-    fill.style.transform = `scaleX(${p})`;
-    pct.textContent = Math.round(p * 100) + '%';
-    const mid = sl + track.clientWidth / 2;
-    let cur = panels[0];
-    for (const el of panels) { if (el.offsetLeft <= mid) cur = el; }
-    const lab = sl < 30 ? 'Scorri per scoprire' : cur.dataset.label;
-    if (lab !== lastLabel) { label.textContent = lab; lastLabel = lab; }
-    document.body.classList.toggle('is-dark', cur.hasAttribute('data-dark'));
-    if (!reduceMotion()) {
-      ring.setAttribute('transform', `rotate(${(sl * 0.06).toFixed(2)} 500 560)`);
-      pizza.setAttribute('transform', `rotate(${(sl * 0.12).toFixed(2)} 500 452)`);
-      const w = track.clientWidth;
-      px.forEach(img => {
-        const r = img.parentElement.getBoundingClientRect();
-        if (r.right < 0 || r.left > w) return;
-        const off = (r.left + r.width / 2 - w / 2) * parseFloat(img.dataset.px);
-        img.style.transform = `translate3d(${off.toFixed(1)}px,0,0)`;
-      });
+  const end = (e) => {
+    if (!p0 || e.pointerId !== p0.id) return;
+    if (p0.moved) {
+      // lancio: la velocità sposta la destinazione prima dell'aggancio
+      st.target = Math.round(st.target + Math.max(-1.6, Math.min(1.6, p0.v * 260)));
+    } else if (e.type === 'pointerup') {
+      const r = canvas.getBoundingClientRect();
+      document.dispatchEvent(new CustomEvent('stage:tap', { detail: { x: (e.clientX - r.left) / r.width * 2 - 1, y: -((e.clientY - r.top) / r.height) * 2 + 1 } }));
     }
+    p0 = null; st.dragging = false; canvas.classList.remove('dragging');
   };
-  HScroll.onScroll(update);
-  update(0, 1);
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', end);
 
-  // comparsa progressiva
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { root: track, threshold: 0.15 });
-  $$('.reveal').forEach(el => io.observe(el));
+  // tastiera e pulsanti
+  $('#prevBtn').addEventListener('click', () => nudge(-1));
+  $('#nextBtn').addEventListener('click', () => nudge(1));
+  document.addEventListener('keydown', (e) => {
+    if (st.overlay || e.altKey || e.metaKey || e.ctrlKey) return;
+    const t = e.target;
+    if (t && (t.closest('input,select,textarea,[role="tablist"],.about') )) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); nudge(1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); nudge(-1); }
+    else if ((e.key === 'Enter' || e.key === ' ') && t === canvas) { e.preventDefault(); action(ITEMS[st.index].btns[0][1]); }
+  });
+
+  // animazione: rot insegue target con un'inerzia morbida
+  let last = performance.now();
+  const tick = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const k = reduceMotion() ? 1 : 1 - Math.pow(0.0009, dt);
+    const prev = st.rot;
+    st.rot += (st.target - st.rot) * k;
+    if (Math.abs(st.target - st.rot) < 1e-4) st.rot = st.target;
+    st.vel = (st.rot - prev) / Math.max(dt, 1e-3);
+    const i = mod(Math.round(st.rot));
+    st.index = i;
+    if (i !== current) { current = i; setInfo(i); }
+    ring.setAttribute('transform', `rotate(${(-st.rot * 36).toFixed(2)} 500 560)`);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  // se il 3D non parte entro qualche secondo, resta l'immagine di riserva
+  setTimeout(() => { if (!root.classList.contains('ready')) root.classList.add('no-webgl', 'ready'); }, 9000);
+  return { go, st };
 })();
 
 /* =========================================================
-   3. PANNELLO "CHI SIAMO"
+   2. PANNELLI (menu, compositore) e MODALE PRENOTAZIONE
+   ========================================================= */
+const Sheets = (() => {
+  const scrim = $('#scrim');
+  const sheets = { menu: $('#menuSheet'), cmp: $('#cmpSheet') };
+  let openKey = null, opener = null;
+  const sync = () => {
+    Stage.st.overlay = !!openKey && openKey === 'menu' || $('#bookModal').open;
+    root.classList.toggle('cmp-open', openKey === 'cmp');
+    document.dispatchEvent(new CustomEvent('stage:layout'));
+  };
+  const open = (k) => {
+    if (openKey === k) return;
+    if (openKey) close(false);
+    About.close();
+    opener = document.activeElement;
+    openKey = k;
+    const s = sheets[k];
+    s.classList.add('open');
+    scrim.classList.toggle('on', k === 'menu');
+    if (k === 'cmp') Stage.go(4);
+    setTimeout(() => s.querySelector('.x').focus({ preventScroll: true }), 60);
+    sync();
+  };
+  const close = (refocus = true) => {
+    if (!openKey) return;
+    sheets[openKey].classList.remove('open');
+    scrim.classList.remove('on');
+    openKey = null;
+    if (refocus && opener && opener.focus) opener.focus({ preventScroll: true });
+    sync();
+  };
+  scrim.addEventListener('click', () => close());
+  // dentro i pannelli la rotellina scorre il contenuto, non la giostra
+  Object.values(sheets).forEach(s => s.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true }));
+  $$('[data-close]').forEach(b => b.addEventListener('click', () => close()));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openKey && !$('#bookModal').open) close(); });
+  // tieni il focus dentro il menu (finestra modale)
+  sheets.menu.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const f = $$('button:not([disabled]),a[href],summary,[tabindex="0"]', sheets.menu).filter(el => el.offsetParent !== null);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  return { open, close, sync, get key() { return openKey; } };
+})();
+
+/* =========================================================
+   3. PANNELLO "CHI SIAMO" (si chiude con clic fuori o ESC)
    ========================================================= */
 const About = (() => {
   const btn = $('#aboutBtn'), box = $('#about');
@@ -827,41 +724,30 @@ const About = (() => {
   });
   document.addEventListener('pointerdown', (e) => { if (!box.hidden && !box.contains(e.target) && !btn.contains(e.target)) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(true); });
+  // la rotellina dentro il pannello non deve girare la giostra
+  box.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
   return { close };
 })();
 
 /* =========================================================
-   4. MENU: categorie, griglia orizzontale, legenda allergeni
+   4. MENU (categorie a schede dentro il pannello laterale)
    ========================================================= */
 const Menu = (() => {
   const tabs = $$('.mtab');
-  const wrap = $('#mpanels');
-  const active = () => $('.mpanel:not([hidden])', wrap);
-  // su desktop le card scorrono in colonne: calcolo quante righe stanno nell'altezza disponibile
-  const layout = () => {
-    const grid = $('.mgrid', active());
-    grid.style.gridTemplateRows = '';
-    if (isMobile()) return;
-    const cards = [...grid.children];
-    // altezza naturale della card più alta (le card hanno overflow nascosto: uso scrollHeight)
-    const h = Math.max(...cards.map(c => c.scrollHeight)) + 2;
-    const gap = 14;
-    const rows = Math.max(1, Math.floor((wrap.clientHeight + gap) / (h + gap)));
-    grid.style.gridTemplateRows = `repeat(${Math.min(rows, cards.length)}, ${h}px)`;
-  };
-  const select = (tab, focus) => {
+  const body = $('#menuSheet .sheet__body');
+  const select = (tab, focus, anim = true) => {
     tabs.forEach(t => {
       const on = t === tab;
       t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
       $('#' + t.getAttribute('aria-controls')).hidden = !on;
     });
     if (focus) tab.focus();
-    layout();
-    wrap.scrollTop = 0;
-    if (!reduceMotion()) {
-      $$('.dish', active()).forEach((d, i) => d.animate(
+    const bar = $('.mtabs', body);
+    if (body.scrollTop > bar.offsetTop) body.scrollTop = bar.offsetTop;
+    if (anim && !reduceMotion()) {
+      $$('.dish', $('#' + tab.getAttribute('aria-controls'))).forEach((d, i) => d.animate(
         [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 380, delay: Math.min(i, 12) * 25, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+        { duration: 360, delay: Math.min(i, 12) * 22, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
     }
   };
   tabs.forEach((t, i) => {
@@ -871,28 +757,16 @@ const Menu = (() => {
       if (n) { e.preventDefault(); select(n, true); }
     });
   });
-  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 120); });
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
-  layout();
-
-  const lBtn = $('#legendBtn'), legend = $('#legend');
-  const lOpen = () => { legend.hidden = false; lBtn.setAttribute('aria-expanded', 'true'); $('#legendClose').focus(); };
-  const lClose = (refocus) => { if (legend.hidden) return; legend.hidden = true; lBtn.setAttribute('aria-expanded', 'false'); if (refocus) lBtn.focus(); };
-  lBtn.addEventListener('click', () => (legend.hidden ? lOpen() : lClose()));
-  $('#legendClose').addEventListener('click', () => lClose(true));
-  document.addEventListener('pointerdown', (e) => { if (!legend.hidden && !legend.contains(e.target) && !lBtn.contains(e.target)) lClose(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lClose(true); });
-
-  const show = (catKey) => { const t = $('#mt-' + catKey); if (t) select(t); HScroll.toEl($('#carta')); };
+  const show = (cat) => { Sheets.open('menu'); const t = $('#mt-' + cat); if (t) select(t, false, true); };
+  $$('[data-open-menu]').forEach(b => b.addEventListener('click', () => show(b.dataset.openMenu)));
   return { show };
 })();
 
 /* =========================================================
-   5. COMPOSITORE PIZZA (anteprima 2D, pronto per un modello 3D)
+   5. COMPOSITORE: stato degli ingredienti (la pizza cartoon 3D lo ascolta)
    ========================================================= */
 const PizzaComposer = (() => {
   const PIZZE = [{"n": "Rossa", "p": "€6,00", "t": ["pomodoro"], "c": "classiche"}, {"n": "Marinara", "p": "€7,00", "t": ["pomodoro"], "c": "classiche"}, {"n": "Margherita", "p": "€8,00", "t": ["pomodoro", "mozzarella"], "c": "classiche"}, {"n": "Crostino", "p": "€9,00", "t": ["cotto", "mozzarella"], "c": "classiche"}, {"n": "Diavola", "p": "€9,00", "t": ["pomodoro", "ventricina", "mozzarella"], "c": "classiche"}, {"n": "Napoli", "p": "€9,00", "t": ["pomodoro", "alici", "mozzarella"], "c": "classiche"}, {"n": "Bufalina", "p": "€10,00", "t": ["pomodoro", "bufala", "basilico"], "c": "classiche"}, {"n": "Provola & Speck", "p": "€10,00", "t": ["provola", "speck", "mozzarella"], "c": "classiche"}, {"n": "Fiori & Alici", "p": "€10,00", "t": ["fiori", "alici", "mozzarella"], "c": "classiche"}, {"n": "Biancaneve", "p": "€10,00", "t": ["mozzarella", "crudo"], "c": "classiche"}, {"n": "Boscaiola", "p": "€11,00", "t": ["champignon", "salsiccia", "mozzarella"], "c": "classiche"}, {"n": "Capricciosa", "p": "€12,00", "t": ["pomodoro", "champignon", "olive", "crudo", "mozzarella"], "c": "classiche"}, {"n": "Quattro Formaggi", "p": "€12,00", "t": ["gorgonzola", "stagionati", "mozzarella"], "c": "classiche"}, {"n": "L’Equilibrista", "p": "€13,00", "t": ["zucchine", "mozzarella"], "c": "classiche"}, {"n": "Ortolana", "p": "€13,00", "t": ["melanzane", "zucchine", "mozzarella"], "c": "classiche"}, {"n": "Nuvola Rossa", "p": "€13,00", "t": ["pomodoro", "stracciata"], "c": "classiche"}, {"n": "La Verace", "p": "€13,00", "t": ["friarielli", "salsiccia", "mozzarella"], "c": "classiche"}, {"n": "Parmigiana", "p": "€13,00", "t": ["pomodoro", "melanzane", "stagionati", "mozzarella"], "c": "classiche"}, {"n": "Rucola, Bresaola & Grana", "p": "€14,00", "t": ["rucola", "stagionati", "mozzarella"], "c": "sfiziose"}, {"n": "Sua Maestà: Amatriciana", "p": "€14,00", "t": ["pomodoro", "guanciale", "stagionati", "mozzarella"], "c": "sfiziose"}, {"n": "Oro Romano: Carbonara", "p": "€14,00", "t": ["guanciale", "stagionati", "mozzarella"], "c": "sfiziose"}, {"n": "La Favolosa", "p": "€14,00", "t": ["stracciata", "mozzarella"], "c": "sfiziose"}, {"n": "La Spettinata", "p": "€14,00", "t": ["fiori", "alici", "stracciata", "mozzarella"], "c": "sfiziose"}, {"n": "Porcini & Tartufo", "p": "€15,00", "t": ["porcini", "mozzarella"], "c": "sfiziose"}, {"n": "La 199", "p": "€15,00", "t": ["crudo", "rucola", "stracciata"], "c": "sfiziose"}, {"n": "L’Esagerata", "p": "€16,00", "t": ["porcini", "gorgonzola", "guanciale", "mozzarella"], "c": "sfiziose"}];
-  // colori e forme di ogni ingrediente nell'anteprima 2D
   const ING = [
     { k: 'pomodoro', l: 'Pomodoro', c: '#CC5530' },
     { k: 'mozzarella', l: 'Mozzarella', c: '#FBF3E6' },
@@ -916,65 +790,23 @@ const PizzaComposer = (() => {
     { k: 'crudo', l: 'Prosciutto crudo', c: '#D9837A' },
     { k: 'cotto', l: 'Prosciutto cotto', c: '#EBA79A' }
   ];
-  const ORDER = ['pomodoro', 'mozzarella', 'bufala', 'gorgonzola', 'melanzane', 'zucchine', 'champignon', 'porcini', 'salsiccia', 'ventricina', 'guanciale', 'cotto', 'crudo', 'alici', 'fiori', 'olive', 'friarielli', 'stracciata', 'stagionati', 'rucola', 'basilico'];
   const state = new Set(['pomodoro', 'mozzarella', 'basilico']);
   const subs = [];
-  const layers = $('#cmpLayers');
   const chips = $('#chips');
 
-  const rng = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const spots = (key, n, rmax) => {
-    const r = rng([...key].reduce((a, c) => a * 31 + c.charCodeAt(0), 7));
-    return Array.from({ length: n }, (_, i) => {
-      const a = (i / n) * Math.PI * 2 + r() * 1.2, d = Math.sqrt(0.08 + r() * 0.92) * rmax;
-      return { x: Math.cos(a) * d, y: Math.sin(a) * d, rot: r() * 360, s: 0.75 + r() * 0.5, r };
-    });
-  };
-  const blob = (r, rand) => {
-    const k = 8, pts = Array.from({ length: k }, (_, i) => { const a = i / k * Math.PI * 2, rr = r * (0.78 + rand() * 0.44); return [Math.cos(a) * rr, Math.sin(a) * rr]; });
-    let d = `M${((pts[0][0] + pts[1][0]) / 2).toFixed(1)} ${((pts[0][1] + pts[1][1]) / 2).toFixed(1)}`;
-    for (let i = 1; i <= k; i++) { const p = pts[i % k], q = pts[(i + 1) % k]; d += `Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${((p[0] + q[0]) / 2).toFixed(1)} ${((p[1] + q[1]) / 2).toFixed(1)}`; }
-    return d + 'Z';
-  };
-  const leaf = 'M0 -14C9 -9 9 6 0 14C-9 6 -9 -9 0 -14Z';
-  const SHAPES = {
-    pomodoro: () => '<circle r="166" fill="url(#cSauce)"/>',
-    mozzarella: () => spots('mozzarella', 9, 135).map(p => `<path transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})" d="${blob(20, p.r)}" fill="#FBF3E6" stroke="#E9D8BE" stroke-width="1.5"/>`).join(''),
-    bufala: () => spots('bufala', 6, 125).map(p => `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><path d="${blob(25, p.r)}" fill="#FFF8EE" stroke="#EADBC4" stroke-width="1.5"/><ellipse cx="-6" cy="-7" rx="8" ry="5" fill="#fff" opacity=".8"/></g>`).join(''),
-    stracciata: () => spots('stracciata', 5, 110).map(p => `<path transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.rot.toFixed(0)})" d="${blob(28, p.r)}" fill="#FFFAF2" opacity=".95"/>`).join(''),
-    gorgonzola: () => spots('gorgonzola', 8, 140).map(p => `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><path d="${blob(12, p.r)}" fill="#EFE3C4"/><circle r="2" cx="3" fill="#6E7A4A"/></g>`).join(''),
-    stagionati: () => spots('stagionati', 34, 150).map(p => `<rect x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" width="5" height="2.5" rx="1" transform="rotate(${p.rot.toFixed(0)} ${p.x.toFixed(1)} ${p.y.toFixed(1)})" fill="#F3E3B8"/>`).join(''),
-    basilico: () => spots('basilico', 6, 120).map(p => `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.rot.toFixed(0)}) scale(${(p.s * 1.25).toFixed(2)})"><path d="${leaf}" fill="#5E8233"/><path d="M0 -12V12" stroke="#3E5A20" stroke-width="1"/></g>`).join(''),
-    rucola: () => spots('rucola', 14, 145).map(p => `<path transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.rot.toFixed(0)})" d="M0 -12l4 4-3 2 4 4-3 2 3 4-5 0-5 0 3-4-3-2 4-4-3-2Z" fill="#6C8F3A"/>`).join(''),
-    friarielli: () => spots('friarielli', 10, 135).map(p => `<path transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.rot.toFixed(0)}) scale(${p.s.toFixed(2)})" d="M-14 0C-8 -10 6 -10 14 -2C6 8 -8 8 -14 0Z" fill="#4C6A2A"/>`).join(''),
-    fiori: () => spots('fiori', 5, 120).map(p => `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.rot.toFixed(0)})">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="6" ry="14" cy="-11" transform="rotate(${a})" fill="#EFA23A"/>`).join('')}<circle r="5" fill="#D9792A"/></g>`).join(''),
-    zucchine: () => spots('zucchine', 11, 140).map(p => `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><circle r="11" fill="#7E9A48"/><circle r="8" fill="#E8E2B0"/></g>`).join(''),
-    melanzane: () => spots('melanzane', 7, 130).map(p => `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><circle r="17" fill="#5A2C36"/><circle r="13" fill="#C9A77A"/></g>`).join(''),
-    champignon: () => spots('champignon', 9, 140).map(p => `<path transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.rot.toFixed(0)})" d="M-13 2C-13 -10 13 -10 13 2Z M-4 2H4V10H-4Z" fill="#D9C3A0" stroke="#B89B72" stroke-width="1"/>`).join(''),
-    porcini: () => spots('porcini', 7, 130).map(p => `<path transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.rot.toFixed(0)})" d="M-14 0C-14 -12 14 -12 14 0C8 2 6 4 5 12H-5C-6 4 -8 2 -14 0Z" fill="#8A5A35" stroke="#E2C9A0" stroke-width="1.5"/>`).join(''),
-    olive: () => spots('olive', 10, 140).map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="none" stroke="#3E2A22" stroke-width="4"/>`).join(''),
-    alici: () => spots('alici', 6, 120).map(p => `<ellipse cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" rx="22" ry="4" transform="rotate(${p.rot.toFixed(0)} ${p.x.toFixed(1)} ${p.y.toFixed(1)})" fill="#8A6A58"/>`).join(''),
-    salsiccia: () => spots('salsiccia', 16, 145).map(p => `<path transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})" d="${blob(7, p.r)}" fill="#9C4A33"/>`).join(''),
-    ventricina: () => spots('ventricina', 8, 135).map(p => `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><circle r="15" fill="#B8432E"/><circle r="2.2" cx="-5" cy="-3" fill="#F3D6B8"/><circle r="1.8" cx="5" cy="4" fill="#F3D6B8"/></g>`).join(''),
-    guanciale: () => spots('guanciale', 11, 140).map(p => `<rect x="-10" y="-4" width="20" height="8" rx="2" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.rot.toFixed(0)})" fill="#E8B8A0" stroke="#C97F68" stroke-width="1.5"/>`).join(''),
-    crudo: () => spots('crudo', 5, 115).map(p => `<path transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.rot.toFixed(0)})" d="M-26 -6C-14 -16 0 4 14 -8C20 -12 26 -6 26 0C14 10 0 -8 -14 4C-20 8 -26 4 -26 -6Z" fill="#D9837A" stroke="#F3D6C8" stroke-width="2"/>`).join(''),
-    cotto: () => spots('cotto', 6, 120).map(p => `<rect x="-15" y="-12" width="30" height="24" rx="8" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.rot.toFixed(0)})" fill="#EBA79A" stroke="#F6D2C8" stroke-width="2"/>`).join('')
-  };
-
   const render = () => {
-    layers.innerHTML = ORDER.filter(k => state.has(k)).map(k => `<g data-ing="${k}">${SHAPES[k]()}</g>`).join('');
     $$('.chip', chips).forEach(c => c.setAttribute('aria-pressed', state.has(c.dataset.k)));
-    // pizza del menu più simile (indice di Jaccard)
     const m = $('#match');
-    if (!state.size) { m.innerHTML = 'Scegli almeno un ingrediente.'; }
+    m.textContent = '';
+    if (!state.size) m.textContent = 'Scegli almeno un ingrediente.';
     else {
+      // pizza del menu più simile (indice di Jaccard)
       let best = null, bs = -1;
       PIZZE.forEach(p => {
         const inter = p.t.filter(x => state.has(x)).length;
         const s = inter / (new Set([...p.t, ...state]).size);
         if (s > bs) { bs = s; best = p; }
       });
-      m.textContent = '';
       const intro = document.createElement('span'); intro.textContent = bs >= 0.999 ? 'È proprio una pizza del nostro menu: ' : 'La più vicina nel nostro menu: ';
       const name = document.createElement('strong'); name.textContent = best.n;
       const price = document.createElement('span'); price.textContent = ' · ' + best.p + ' ';
@@ -996,24 +828,29 @@ const PizzaComposer = (() => {
     chips.append(b);
   });
   $('#cmpReset').addEventListener('click', () => { state.clear(); ['pomodoro', 'mozzarella'].forEach(k => state.add(k)); render(); });
-  $('#cmpToNotes').addEventListener('click', () => {
-    if (!state.size) return;
-    const names = ING.filter(i => state.has(i.k)).map(i => i.l).join(', ');
-    const notes = $('#f-notes');
-    notes.value = (notes.value ? notes.value.trim() + '\n' : '') + 'Pizza composta: ' + names + '.';
-    HScroll.toEl($('#prenota'));
+  $('#cmpToBook').addEventListener('click', () => {
+    if (state.size) {
+      const names = ING.filter(i => state.has(i.k)).map(i => i.l).join(', ');
+      const notes = $('#f-notes');
+      notes.value = (notes.value ? notes.value.trim() + '\n' : '') + 'Pizza composta: ' + names + '.';
+    }
+    Booking.open();
   });
   render();
-  // API pubblica per il futuro modello 3D
-  return { getState: () => ({ ingredients: [...state] }), subscribe: (fn) => { subs.push(fn); fn({ ingredients: [...state] }); }, ingredients: ING };
+  return {
+    getState: () => ({ ingredients: [...state] }),
+    subscribe: (fn) => { subs.push(fn); fn({ ingredients: [...state] }); },
+    toggle: (k) => { if (!ING.some(i => i.k === k)) return; state.has(k) ? state.delete(k) : state.add(k); render(); },
+    ingredients: ING
+  };
 })();
 window.PizzaComposer = PizzaComposer;
 
 /* =========================================================
-   6. PRENOTAZIONE (validazione + WhatsApp + conferma)
+   6. PRENOTAZIONE (modale: validazione, WhatsApp, messaggio di conferma)
    ========================================================= */
-(() => {
-  const form = $('#bookForm');
+const Booking = (() => {
+  const dlg = $('#bookModal'), form = $('#bookForm'), confirm = $('#confirm');
   const pad = n => String(n).padStart(2, '0');
   const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
   const dateIn = $('#f-date'), timeSel = $('#f-time'), pplSel = $('#f-people');
@@ -1062,12 +899,28 @@ window.PizzaComposer = PizzaComposer;
     el.addEventListener('input', re); el.addEventListener('change', re);
   });
 
-  const confirm = $('#confirm');
+  let opener = null;
+  const open = () => {
+    About.close();
+    if (Sheets.key === 'menu') Sheets.close(false);
+    opener = document.activeElement;
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+    Sheets.sync();
+    setTimeout(() => (form.hidden ? confirm : dateIn).focus({ preventScroll: true }), 50);
+  };
+  const close = () => { if (dlg.open) dlg.close(); };
+  dlg.addEventListener('close', () => { Sheets.sync(); if (opener && opener.focus) opener.focus({ preventScroll: true }); });
+  // clic sullo sfondo scuro: chiude
+  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.classList.contains('modal__wrap')) close(); });
+  dlg.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+  $('#bookClose').addEventListener('click', close);
+  $('#bookBtn').addEventListener('click', open);
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     let bad = null;
     Object.keys(checks).forEach(k => { if (!setErr(k, checks[k]()) && !bad) bad = fieldEl(k).querySelector('input,select'); });
-    if (bad) { bad.focus({ preventScroll: true }); bad.scrollIntoView({ block: 'nearest', inline: 'nearest' }); return; }
+    if (bad) { bad.focus({ preventScroll: true }); bad.scrollIntoView({ block: 'nearest' }); return; }
     const name = $('#f-name').value.trim(), phone = $('#f-phone').value.trim(), notes = $('#f-notes').value.trim();
     const msg =
 `🍕 NUOVA RICHIESTA DI PRENOTAZIONE
@@ -1078,7 +931,7 @@ window.PizzaComposer = PizzaComposer;
 📞 Telefono: ${phone}
 📝 Note: ${notes || 'Nessuna.'}`;
     const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-    // messaggio di conferma (la prenotazione non è ancora confermata)
+    // messaggio di conferma: la richiesta è pronta, il tavolo lo conferma la pizzeria
     $('#confirmTitle').textContent = `Grazie, ${name.split(/\s+/)[0]}!`;
     const dl = $('#confirmList'); dl.textContent = '';
     [['Data', fmtDate(dateIn.value)], ['Orario', timeSel.value], ['Ospiti', pplSel.value], ['Telefono', phone], ['Note', notes || 'Nessuna.']].forEach(([a, b]) => {
@@ -1086,24 +939,538 @@ window.PizzaComposer = PizzaComposer;
       dt.textContent = a; dd.textContent = b; d.append(dt, dd); dl.append(d);
     });
     $('#confirmWa').href = url;
-    form.hidden = true; confirm.hidden = false; confirm.focus({ preventScroll: true });
-    const bookPanel = $('#prenota'), card = $('.form', bookPanel);
-    if (isMobile()) bookPanel.scrollTop = Math.max(0, card.offsetTop - parseFloat(getComputedStyle(bookPanel).paddingTop) + 8);
-    else card.scrollTop = 0;
+    form.hidden = true; confirm.hidden = false;
+    $('.form', dlg).scrollTop = 0;
+    confirm.focus({ preventScroll: true });
     let w = null;
     try { w = window.open(url, '_blank'); } catch (err) { w = null; }
     if (!w) { try { window.location.href = url; } catch (err) { /* resta il pulsante "Apri WhatsApp" */ } }
   });
-  $('#confirmEdit').addEventListener('click', () => { confirm.hidden = true; form.hidden = false; $('#f-date').focus({ preventScroll: true }); });
+  $('#confirmEdit').addEventListener('click', () => { confirm.hidden = true; form.hidden = false; dateIn.focus({ preventScroll: true }); });
+  return { open, close };
 })();
 
-/* posizione iniziale da #ancora nell'indirizzo */
-window.addEventListener('load', () => {
-  const id = location.hash.slice(1);
-  const el = id && document.getElementById(id);
-  if (el && HScroll.track.contains(el)) HScroll.toEl(el, { instant: true });
-});
+/* collegamenti diretti: #menu, #prenota, #componi */
+const h = location.hash.slice(1);
+if (h === 'menu') Menu.show('classiche');
+else if (h === 'prenota') Booking.open();
+else if (h === 'componi') Sheets.open('cmp');
 })();
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+/* =========================================================
+   7. GIOSTRA 3D (Three.js)
+   - prova a caricare models/<nome>.glb; se il file manca usa il modello costruito qui sotto
+   - legge lo stato della giostra da window.__stage (rotazione, elemento attivo)
+   ========================================================= */
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const root = document.documentElement;
+const canvas = document.getElementById('gl');
+const S = window.__stage;
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile = () => matchMedia('(max-width: 759px)').matches;
+
+// File dei modelli: basta caricarli nella cartella /models con questi nomi
+const MODELS = [
+  { key: 'pizza', file: 'models/pizza.glb', size: 2.3, tilt: 0.62 },
+  { key: 'calzone', file: 'models/calzone.glb', size: 2.2, tilt: 0.32 },
+  { key: 'bibita', file: 'models/bibita.glb', size: 2.2, tilt: 0.06 },
+  { key: 'dolce', file: 'models/dolce.glb', size: 2.0, tilt: 0.34 },
+  { key: 'componi', file: 'models/pizza-componibile.glb', size: 2.3, tilt: 0.7 }
+];
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+} catch (e) {
+  root.classList.add('no-webgl', 'ready');
+  throw e;
+}
+renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+scene.fog = new THREE.Fog(0xF3E9DC, 12, 22);
+
+// luci calde: chiave dall'alto a sinistra, controluce arancio
+scene.add(new THREE.HemisphereLight(0xFFF1DE, 0x783D43, 0.7));
+const key = new THREE.DirectionalLight(0xFFE2C2, 2.4); key.position.set(-3, 6, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0xD66B36, 1.6); rim.position.set(4, 3, -5); scene.add(rim);
+
+/* ---------- texture disegnate su canvas ---------- */
+const rand = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const canvasTex = (w, h, draw, srgb = true) => {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+};
+const speckle = (g, w, h, n, colors, rmin, rmax, alpha, seed) => {
+  const r = rand(seed);
+  for (let i = 0; i < n; i++) {
+    g.globalAlpha = alpha * (0.4 + r() * 0.6);
+    g.fillStyle = colors[Math.floor(r() * colors.length)];
+    g.beginPath(); g.ellipse(r() * w, r() * h, rmin + r() * (rmax - rmin), rmin + r() * (rmax - rmin), r() * 3, 0, Math.PI * 2); g.fill();
+  }
+  g.globalAlpha = 1;
+};
+// impasto cotto: dorato con macchie di cottura
+const doughTex = canvasTex(512, 256, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#E9BE7E'); gr.addColorStop(.5, '#D99A57'); gr.addColorStop(1, '#C98546');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  speckle(g, w, h, 900, ['#B86E36', '#E7C48C', '#F1D6A6'], 1, 6, .5, 3);
+  speckle(g, w, h, 70, ['#5A3020', '#6B3A25', '#7A4428'], 2, 9, .75, 9);
+  speckle(g, w, h, 300, ['#F6E9D2'], .5, 1.6, .5, 4);
+});
+const doughBump = canvasTex(256, 128, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); speckle(g, w, h, 700, ['#ffffff', '#202020'], 1, 4, .35, 12); }, false);
+const woodTex = canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#B88A69'; g.fillRect(0, 0, w, h);
+  const r = rand(21);
+  for (let i = 0; i < 90; i++) {
+    const y = r() * h, a = .08 + r() * .18;
+    g.strokeStyle = r() > .5 ? `rgba(120,70,45,${a})` : `rgba(230,200,165,${a})`;
+    g.lineWidth = .6 + r() * 2.6; g.beginPath(); g.moveTo(0, y);
+    for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x * .012 + i) * 5 + (r() - .5) * 2);
+    g.stroke();
+  }
+});
+const cocoaTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#6A3B22'; g.fillRect(0, 0, w, h); speckle(g, w, h, 2600, ['#4A2614', '#7E4A2C', '#5B311B', '#8A5733'], .6, 2.4, .8, 31); });
+const spongeTex = canvasTex(256, 64, (g, w, h) => { g.fillStyle = '#8E5A34'; g.fillRect(0, 0, w, h); speckle(g, w, h, 700, ['#6E4024', '#A87048', '#5E351D'], .6, 2.4, .7, 41); });
+const creamTex = canvasTex(256, 64, (g, w, h) => { g.fillStyle = '#F3E6CC'; g.fillRect(0, 0, w, h); speckle(g, w, h, 300, ['#E8D6B4', '#FBF3E2'], 1, 5, .5, 51); });
+const plateTex = canvasTex(16, 512, (g, w, h) => { g.fillStyle = '#E9DAC4'; g.fillRect(0, 0, w, h); g.fillStyle = '#BC5938'; g.fillRect(0, h * .885, w, h * .02); g.fillRect(0, h * .93, w, h * .006); });
+const coasterTex = canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#F3E9DC'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#652A35'; g.lineWidth = 10; g.beginPath(); g.arc(w / 2, h / 2, w * .43, 0, 7); g.stroke();
+  g.lineWidth = 3; g.beginPath(); g.arc(w / 2, h / 2, w * .39, 0, 7); g.stroke();
+  g.fillStyle = '#652A35'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '500 150px Fraunces, Georgia, serif'; g.fillText('199', w / 2, h / 2 + 6);
+  g.font = '700 26px "Plus Jakarta Sans", Arial, sans-serif'; g.fillText('P I Z Z E R I A', w / 2, h / 2 - 105); g.fillText('A N A G N I', w / 2, h / 2 + 110);
+});
+const shadowTex = canvasTex(128, 128, (g, w, h) => {
+  const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+  gr.addColorStop(0, 'rgba(66,21,33,.55)'); gr.addColorStop(.55, 'rgba(66,21,33,.2)'); gr.addColorStop(1, 'rgba(66,21,33,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+});
+const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, fog: false });
+const contactShadow = (r, y = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), shadowMat); m.rotation.x = -Math.PI / 2; m.position.y = y + 0.002; m.renderOrder = -1; return m; };
+
+/* ---------- 1. PIZZA (foto reale come superficie) ---------- */
+const buildPizza = () => {
+  const g = new THREE.Group();
+  // tagliere di legno
+  const board = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.17, 0.08, 96), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.62, color: 0xD9B08C }));
+  board.position.y = 0.04; g.add(board);
+  // disco con il cornicione leggermente rialzato: la foto è mappata dall'alto
+  const RINGS = 48, SEG = 160, R = 1.02;
+  const pos = [], uv = [], idx = [];
+  const h = (r) => { const t = r / R; let y = 0.05 + 0.012 * (1 - t * t); if (t > 0.86) y += 0.085 * Math.pow(Math.sin(Math.PI * Math.min(1, (t - 0.86) / 0.16)), 0.6); return y; };
+  pos.push(0, h(0), 0); uv.push(0.5, 0.5);
+  for (let i = 1; i <= RINGS; i++) {
+    const r = R * i / RINGS;
+    for (let j = 0; j < SEG; j++) { const a = j / SEG * Math.PI * 2, x = Math.cos(a) * r, z = Math.sin(a) * r; pos.push(x, h(r), z); uv.push(0.5 + 0.5 * x / R * 0.985, 0.5 - 0.5 * z / R * 0.985); }
+  }
+  for (let j = 0; j < SEG; j++) idx.push(0, 1 + (j + 1) % SEG, 1 + j);
+  for (let i = 1; i < RINGS; i++) for (let j = 0; j < SEG; j++) {
+    const a = 1 + (i - 1) * SEG + j, b = 1 + (i - 1) * SEG + (j + 1) % SEG, c = 1 + i * SEG + j, d = 1 + i * SEG + (j + 1) % SEG;
+    idx.push(a, b, c, b, d, c);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.setIndex(idx); geo.computeVertexNormals();
+  const topMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0, map: doughTex, bumpScale: 2 });
+  const top = new THREE.Mesh(geo, topMat); top.position.y = 0.08; g.add(top);
+  new THREE.TextureLoader().load('img/pizza-forno.webp', (t) => {
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    topMat.map = t; topMat.bumpMap = t; topMat.bumpScale = 1.5; topMat.needsUpdate = true;
+  });
+  // bordo esterno dell'impasto
+  const edge = new THREE.Mesh(new THREE.CylinderGeometry(R, R * 0.97, 0.06, SEG, 1, true), new THREE.MeshStandardMaterial({ map: doughTex, roughness: 0.8 }));
+  edge.position.y = 0.11; g.add(edge);
+  g.add(contactShadow(1.5));
+  return g;
+};
+
+/* ---------- 2. CALZONE ---------- */
+const buildCalzone = () => {
+  const g = new THREE.Group();
+  const doughMat = new THREE.MeshStandardMaterial({ map: doughTex, color: 0xE2A262, bumpMap: doughBump, bumpScale: 1.2, roughness: 0.7 });
+  const crimpMat = new THREE.MeshStandardMaterial({ map: doughTex, color: 0xC98444, bumpMap: doughBump, bumpScale: 1.2, roughness: 0.7 });
+  // mezzaluna: ellissoide deformato (piega arrotondata dietro, bordo chiuso davanti)
+  const geo = new THREE.SphereGeometry(1, 128, 64);
+  const p = geo.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    let { x, y, z } = v;
+    z = z < 0 ? z * 0.42 : z * 0.86;             // piega più corta
+    const along = Math.max(0, z) / 0.86;          // 0 = piega, 1 = bordo chiuso
+    y = y > 0 ? y * (0.46 - 0.2 * along * along) : y * 0.11;
+    x *= 1.02 - 0.12 * along * along;
+    p.setXYZ(i, x, y + 0.13, z - 0.18);
+  }
+  geo.computeVertexNormals();
+  const body = new THREE.Mesh(geo, doughMat); g.add(body);
+  // bordo pizzicato lungo la mezzaluna
+  const crimpGeo = new THREE.SphereGeometry(0.105, 16, 10);
+  const crimp = new THREE.InstancedMesh(crimpGeo, crimpMat, 34);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+  for (let i = 0; i < 34; i++) {
+    const a = Math.PI * (0.03 + 0.94 * i / 33);
+    const x = Math.cos(a) * 0.95, z = Math.sin(a) * 0.86 * 0.98 - 0.18;
+    q.setFromEuler(new THREE.Euler(0, -a + Math.PI / 2, 0.5));
+    sc.set(1.7, 0.95, 1.15);
+    m4.compose(new THREE.Vector3(x, 0.14, z), q, sc); crimp.setMatrixAt(i, m4);
+  }
+  g.add(crimp);
+  // un filo di pomodoro e basilico sopra
+  const sauceMat = new THREE.MeshStandardMaterial({ color: 0x9E2814, roughness: 0.3 });
+  const r = rand(77);
+  for (let i = 0; i < 5; i++) {
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.07 + r() * 0.04, 20, 10), sauceMat);
+    s.scale.set(1.8, 0.25, 0.8); s.rotation.y = (r() - .5) * .8; s.position.set(-0.45 + i * 0.22 + (r() - .5) * .1, 0.58 - Math.abs(i - 2) * 0.03, -0.12 + (r() - .5) * .15); g.add(s);
+  }
+  const leafShape = new THREE.Shape(); leafShape.moveTo(0, -0.16); leafShape.bezierCurveTo(0.12, -0.1, 0.12, 0.08, 0, 0.16); leafShape.bezierCurveTo(-0.12, 0.08, -0.12, -0.1, 0, -0.16);
+  const leaf = new THREE.Mesh(new THREE.ShapeGeometry(leafShape, 12), new THREE.MeshStandardMaterial({ color: 0x4E7A2A, roughness: 0.4, side: THREE.DoubleSide }));
+  leaf.rotation.set(-Math.PI / 2 + 0.25, 0, 0.6); leaf.position.set(0.12, 0.62, -0.1); g.add(leaf);
+  // piatto in ceramica
+  g.add(buildPlate(1.35));
+  g.add(contactShadow(1.6));
+  return g;
+};
+
+// piatto: profilo ruotato (con filetto terracotta sul bordo)
+const buildPlate = (R) => {
+  const pts = [[0, 0.0], [R * 0.62, 0.0], [R * 0.66, 0.03], [R * 0.7, 0.05], [R * 0.93, 0.1], [R, 0.13], [R * 1.005, 0.115], [R * 0.95, 0.08], [R * 0.7, 0.025], [R * 0.66, 0.012], [R * 0.6, 0.008], [0, 0.008]]
+    .map(([x, y]) => new THREE.Vector2(x, y));
+  const geo = new THREE.LatheGeometry(pts.reverse(), 96);
+  const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map: plateTex, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.12, side: THREE.DoubleSide }));
+  m.position.y = -0.02;
+  return m;
+};
+
+/* ---------- 3. BIBITA: birra alla spina ---------- */
+const bubbles = [];
+const buildBeer = () => {
+  const g = new THREE.Group();
+  // sottobicchiere
+  const coaster = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.04, 64), [
+    new THREE.MeshStandardMaterial({ color: 0xE7D5BF, roughness: 0.9 }),
+    new THREE.MeshStandardMaterial({ map: coasterTex, roughness: 0.85 }),
+    new THREE.MeshStandardMaterial({ color: 0xE7D5BF, roughness: 0.9 })]);
+  coaster.position.y = 0.02; g.add(coaster);
+  // profilo del bicchiere (pinta a tulipano)
+  const prof = (t) => 0.34 + 0.12 * t + 0.1 * Math.sin(Math.PI * Math.min(1, t * 1.25)) * (t > 0.55 ? 1 : 0.5) - 0.04 * Math.max(0, t - 0.85) * 6;
+  const H = 1.9, outer = [], inner = [], liquid = [];
+  for (let i = 0; i <= 40; i++) { const t = i / 40; outer.push(new THREE.Vector2(prof(t), 0.04 + 0.08 + t * H)); }
+  const glassPts = [new THREE.Vector2(0, 0.04), new THREE.Vector2(prof(0) - 0.02, 0.04), new THREE.Vector2(prof(0), 0.08), ...outer];
+  for (let i = 40; i >= 0; i--) { const t = i / 40; inner.push(new THREE.Vector2(prof(t) - 0.035, 0.2 + t * (H - 0.08))); }
+  glassPts.push(...inner, new THREE.Vector2(0, 0.2));
+  const glass = new THREE.Mesh(new THREE.LatheGeometry(glassPts, 96), new THREE.MeshPhysicalMaterial({
+    color: 0xFFF6EA, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.16, clearcoat: 1, clearcoatRoughness: 0.03,
+    envMapIntensity: 1.6, depthWrite: false, side: THREE.DoubleSide, specularIntensity: 1
+  }));
+  glass.renderOrder = 3;
+  // birra: ambra, leggermente traslucida
+  const LH = 1.46;
+  for (let i = 0; i <= 30; i++) { const t = i / 30; liquid.push(new THREE.Vector2(prof(t * (LH / H)) - 0.045, 0.21 + t * LH)); }
+  liquid.unshift(new THREE.Vector2(0, 0.21)); liquid.push(new THREE.Vector2(0, 0.21 + LH));
+  const beer = new THREE.Mesh(new THREE.LatheGeometry(liquid, 72), new THREE.MeshPhysicalMaterial({
+    color: 0xC9731A, emissive: 0x4A1E04, emissiveIntensity: 0.3, roughness: 0.1, transparent: true, opacity: 0.95, clearcoat: 1
+  }));
+  beer.renderOrder = 1;
+  // schiuma: cappello morbido che sborda appena
+  const fy = 0.21 + LH, fr = prof(LH / H) - 0.04, foamPts = [];
+  for (let i = 0; i <= 16; i++) { const a = i / 16 * Math.PI / 2; foamPts.push(new THREE.Vector2(Math.cos(a) * (fr + 0.03) * (i < 2 ? 1 : 1 - 0.0 * i), fy + Math.sin(a) * 0.3)); }
+  foamPts.unshift(new THREE.Vector2(fr, fy - 0.12));
+  foamPts.push(new THREE.Vector2(0, fy + 0.3));
+  const foamGeo = new THREE.LatheGeometry(foamPts, 72);
+  const fp = foamGeo.attributes.position, fv = new THREE.Vector3(), fr2 = rand(5);
+  for (let i = 0; i < fp.count; i++) { fv.fromBufferAttribute(fp, i); if (fv.y > fy) { const n = 1 + Math.sin(Math.atan2(fv.z, fv.x) * 7) * 0.015 + (fr2() - .5) * 0.01; fp.setXYZ(i, fv.x * n, fv.y + Math.sin(Math.atan2(fv.z, fv.x) * 5) * 0.02, fv.z * n); } }
+  foamGeo.computeVertexNormals();
+  const foam = new THREE.Mesh(foamGeo, new THREE.MeshStandardMaterial({ color: 0xFFF7EA, roughness: 0.95, bumpMap: doughBump, bumpScale: 0.6 }));
+  // bollicine che salgono
+  const bGeo = new THREE.SphereGeometry(0.018, 8, 6);
+  const bMat = new THREE.MeshStandardMaterial({ color: 0xFFE7B0, roughness: 0.1, transparent: true, opacity: 0.85, emissive: 0x6A3006, emissiveIntensity: 0.3 });
+  const bub = new THREE.InstancedMesh(bGeo, bMat, 60); bub.renderOrder = 2;
+  const br = rand(13);
+  bub.userData.list = Array.from({ length: 60 }, () => ({ a: br() * Math.PI * 2, r: br() * 0.28, y: br(), s: 0.35 + br() * 0.6, k: 0.5 + br() }));
+  bub.userData.y0 = 0.25; bub.userData.y1 = 0.18 + LH;
+  bubbles.push(bub);
+  g.add(beer, bub, foam, glass);
+  g.add(contactShadow(1.05));
+  g.scale.setScalar(0.78);
+  return g;
+};
+
+/* ---------- 4. DOLCE: fetta di tiramisù ---------- */
+const buildTiramisu = () => {
+  const g = new THREE.Group();
+  g.add(buildPlate(1.15));
+  const W = 1.05, D = 0.9;
+  const layers = [
+    [0.13, new THREE.MeshStandardMaterial({ map: spongeTex, roughness: 0.85 })],
+    [0.17, new THREE.MeshStandardMaterial({ map: creamTex, roughness: 0.55 })],
+    [0.13, new THREE.MeshStandardMaterial({ map: spongeTex, roughness: 0.85 })],
+    [0.19, new THREE.MeshStandardMaterial({ map: creamTex, roughness: 0.55 })]
+  ];
+  let y = 0.03;
+  const slice = new THREE.Group();
+  layers.forEach(([h, mat], i) => {
+    const b = new THREE.Mesh(new RoundedBoxGeometry(W - i * 0.004, h, D - i * 0.004, 3, 0.025), mat);
+    b.position.y = y + h / 2; y += h - 0.005; slice.add(b);
+  });
+  // cacao in superficie
+  const top = new THREE.Mesh(new RoundedBoxGeometry(W - 0.01, 0.035, D - 0.01, 3, 0.015), new THREE.MeshStandardMaterial({ map: cocoaTex, roughness: 1, bumpMap: cocoaTex, bumpScale: 2 }));
+  top.position.y = y + 0.012; slice.add(top);
+  slice.rotation.y = 0.35; slice.scale.setScalar(0.82); g.add(slice);
+  // chicchi di caffè e una fogliolina di menta
+  const beanMat = new THREE.MeshStandardMaterial({ color: 0x3B2014, roughness: 0.35 });
+  [[0.72, 0.38], [0.86, 0.12], [-0.78, -0.42]].forEach(([x, z], i) => {
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.07, 18, 12), beanMat); b.scale.set(1, 0.55, 0.72); b.position.set(x, 0.055, z); b.rotation.y = i; g.add(b);
+  });
+  const leafShape = new THREE.Shape(); leafShape.moveTo(0, -0.12); leafShape.bezierCurveTo(0.09, -0.07, 0.09, 0.06, 0, 0.12); leafShape.bezierCurveTo(-0.09, 0.06, -0.09, -0.07, 0, -0.12);
+  const mint = new THREE.Mesh(new THREE.ShapeGeometry(leafShape, 10), new THREE.MeshStandardMaterial({ color: 0x5E8233, roughness: 0.45, side: THREE.DoubleSide }));
+  mint.rotation.set(-Math.PI / 2 + 0.2, 0, 1); mint.position.set(0.05, y * 0.82 + 0.04, 0.02); g.add(mint);
+  g.add(contactShadow(1.4));
+  return g;
+};
+
+/* ---------- 5. PIZZA COMPONIBILE (cartoon) ---------- */
+const toonGrad = (() => { const d = new Uint8Array([90, 170, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const toon = (c) => new THREE.MeshToonMaterial({ color: c, gradientMap: toonGrad });
+const outlineMat = new THREE.MeshBasicMaterial({ color: 0x421521, side: THREE.BackSide });
+const withOutline = (mesh, s = 1.04) => { const o = new THREE.Mesh(mesh.geometry, outlineMat); o.scale.setScalar(s); mesh.add(o); return mesh; };
+
+const cartoon = { group: null, toppings: new Map(), base: 0.2 };
+const buildCartoon = () => {
+  const g = new THREE.Group();
+  const base = withOutline(new THREE.Mesh(new THREE.CylinderGeometry(1.0, 0.98, 0.12, 64), toon(0xF0C27A)), 1.03);
+  base.position.y = 0.08; g.add(base);
+  const crust = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.12, 20, 72), toon(0xE09A52));
+  crust.rotation.x = Math.PI / 2; crust.position.y = 0.16;
+  const crustLine = new THREE.Mesh(crust.geometry, outlineMat); crustLine.scale.set(1.025, 1.025, 1.25); crust.add(crustLine);
+  g.add(crust);
+  g.add(contactShadow(1.45));
+  const toppings = new THREE.Group(); toppings.position.y = 0.15; g.add(toppings);
+  cartoon.group = toppings;
+  return g;
+};
+
+// forme degli ingredienti (in scala con la pizza cartoon, raggio utile ~0.85)
+const leafGeo = (() => { const s = new THREE.Shape(); s.moveTo(0, -0.1); s.bezierCurveTo(0.075, -0.06, 0.075, 0.05, 0, 0.1); s.bezierCurveTo(-0.075, 0.05, -0.075, -0.06, 0, -0.1); const g = new THREE.ExtrudeGeometry(s, { depth: 0.01, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g; })();
+const G = {
+  blob: new THREE.SphereGeometry(0.1, 16, 10),
+  disc: new THREE.CylinderGeometry(0.1, 0.1, 0.025, 20),
+  flake: new THREE.BoxGeometry(0.05, 0.015, 0.025),
+  cap: new THREE.SphereGeometry(0.08, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+  olive: new THREE.TorusGeometry(0.04, 0.02, 8, 16),
+  fish: new THREE.SphereGeometry(0.1, 12, 8),
+  cube: new THREE.BoxGeometry(0.13, 0.04, 0.06),
+  petal: new THREE.SphereGeometry(0.05, 10, 8),
+  leaf: leafGeo,
+  ribbon: new THREE.TorusGeometry(0.11, 0.03, 8, 20, Math.PI * 1.3),
+  slab: new RoundedBoxGeometry(0.2, 0.025, 0.16, 2, 0.01)
+};
+const M = {}; const mat = (c) => (M[c] ||= toon(c));
+const spots = (key, n, rmax) => {
+  const r = rand([...key].reduce((a, c) => a * 31 + c.charCodeAt(0), 7));
+  return Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 + r() * 1.2, d = Math.sqrt(0.06 + r() * 0.94) * rmax; return { x: Math.cos(a) * d, z: Math.sin(a) * d, rot: r() * Math.PI * 2, s: 0.75 + r() * 0.5, r }; });
+};
+const piece = (geo, color, x, y, z, sx, sy, sz, ry, outline) => {
+  const m = new THREE.Mesh(geo, mat(color)); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.y = ry;
+  if (outline) withOutline(m, 1.12);
+  m.userData.s = m.scale.clone(); return m;
+};
+const ING3D = {
+  pomodoro: () => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.86, 0.02, 64), mat(0xC8452A)); m.position.y = 0.0; m.userData.s = m.scale.clone(); return [m]; },
+  mozzarella: () => spots('mozzarella', 10, 0.72).map(p => piece(G.blob, 0xFFF6E6, p.x, 0.03, p.z, 1.6 * p.s, 0.3, 1.3 * p.s, p.rot, true)),
+  bufala: () => spots('bufala', 6, 0.62).map(p => piece(G.blob, 0xFFFBF2, p.x, 0.05, p.z, 1.5 * p.s, 0.75, 1.5 * p.s, p.rot, true)),
+  stracciata: () => spots('stracciata', 5, 0.55).map(p => piece(G.blob, 0xFFFDF6, p.x, 0.05, p.z, 1.9 * p.s, 0.45, 1.4 * p.s, p.rot, true)),
+  gorgonzola: () => spots('gorgonzola', 9, 0.72).map(p => piece(G.blob, 0xE8E0B8, p.x, 0.04, p.z, 0.8, 0.45, 0.8, p.rot, true)),
+  stagionati: () => spots('stagionati', 40, 0.8).map(p => piece(G.flake, 0xF5E2A8, p.x, 0.07, p.z, 1, 1, 1, p.rot, false)),
+  basilico: () => spots('basilico', 6, 0.6).map(p => piece(G.leaf, 0x4F8A2B, p.x, 0.1, p.z, 1.3, 1, 1.3, p.rot, true)),
+  rucola: () => spots('rucola', 16, 0.75).map(p => piece(G.leaf, 0x6A9A35, p.x, 0.11, p.z, 0.6, 1, 1.4, p.rot, false)),
+  friarielli: () => spots('friarielli', 11, 0.7).map(p => piece(G.leaf, 0x3F6A24, p.x, 0.08, p.z, 1, 1, 1.5, p.rot, true)),
+  fiori: () => spots('fiori', 5, 0.55).flatMap(p => [0, 1, 2, 3, 4].map(k => { const a = p.rot + k * Math.PI * 2 / 5; return piece(G.petal, 0xF5A623, p.x + Math.cos(a) * 0.06, 0.09, p.z + Math.sin(a) * 0.06, 0.9, 0.35, 2, -a, false); })),
+  zucchine: () => spots('zucchine', 11, 0.72).flatMap(p => [piece(G.disc, 0x6E9A3A, p.x, 0.05, p.z, 0.75, 1, 0.75, 0, true), piece(G.disc, 0xEDE6B0, p.x, 0.055, p.z, 0.6, 1.1, 0.6, 0, false)]),
+  melanzane: () => spots('melanzane', 7, 0.65).flatMap(p => [piece(G.disc, 0x5A2C3C, p.x, 0.045, p.z, 1.3, 1, 1.3, 0, true), piece(G.disc, 0xD9B27A, p.x, 0.05, p.z, 1.1, 1.1, 1.1, 0, false)]),
+  champignon: () => spots('champignon', 9, 0.72).map(p => piece(G.cap, 0xE3CCA4, p.x, 0.05, p.z, 1, 0.55, 1, p.rot, true)),
+  porcini: () => spots('porcini', 7, 0.65).map(p => piece(G.cap, 0x8A5A35, p.x, 0.05, p.z, 1.2, 0.7, 1.2, p.rot, true)),
+  olive: () => spots('olive', 11, 0.75).map(p => { const m = piece(G.olive, 0x2E1D18, p.x, 0.07, p.z, 1, 1, 1, 0, false); m.rotation.x = Math.PI / 2; return m; }),
+  alici: () => spots('alici', 6, 0.6).map(p => piece(G.fish, 0x8E7262, p.x, 0.07, p.z, 2.1, 0.25, 0.35, p.rot, true)),
+  salsiccia: () => spots('salsiccia', 16, 0.75).map(p => piece(G.blob, 0x9C4A33, p.x, 0.06, p.z, 0.55 * p.s, 0.4, 0.5 * p.s, p.rot, true)),
+  ventricina: () => spots('ventricina', 8, 0.7).map(p => piece(G.disc, 0xC2412A, p.x, 0.06, p.z, 0.95, 1, 0.95, 0, true)),
+  guanciale: () => spots('guanciale', 12, 0.75).map(p => piece(G.cube, 0xF0C4A8, p.x, 0.07, p.z, 1, 1, 1, p.rot, true)),
+  crudo: () => spots('crudo', 5, 0.55).map(p => { const m = piece(G.ribbon, 0xD9776E, p.x, 0.08, p.z, 1.3, 1.3, 0.7, p.rot, true); m.rotation.x = Math.PI / 2; return m; }),
+  cotto: () => spots('cotto', 6, 0.6).map(p => piece(G.slab, 0xF0A898, p.x, 0.07, p.z, 1, 1, 1, p.rot, true))
+};
+const anims = [];  // comparsa/uscita elastica degli ingredienti
+const setToppings = (list) => {
+  if (!cartoon.group) return;
+  const want = new Set(list);
+  // via quelli tolti
+  for (const [k, meshes] of cartoon.toppings) {
+    if (want.has(k)) continue;
+    meshes.forEach((m, i) => anims.push({ m, t0: performance.now() + i * 12, dir: -1 }));
+    cartoon.toppings.delete(k);
+  }
+  // nuovi, in ordine di strato
+  list.forEach((k) => {
+    if (cartoon.toppings.has(k) || !ING3D[k]) return;
+    const meshes = ING3D[k]();
+    const layer = ['pomodoro', 'mozzarella', 'bufala', 'stracciata', 'gorgonzola'].indexOf(k);
+    meshes.forEach((m, i) => {
+      if (layer > 0) m.position.y += layer * 0.004;
+      m.scale.setScalar(0.0001); cartoon.group.add(m);
+      anims.push({ m, t0: performance.now() + i * 35, dir: 1 });
+    });
+    cartoon.toppings.set(k, meshes);
+  });
+};
+const elastic = (t) => t <= 0 ? 0 : t >= 1 ? 1 : Math.pow(2, -9 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI) / 3) + 1;
+const runAnims = (now) => {
+  for (let i = anims.length - 1; i >= 0; i--) {
+    const a = anims[i], m = a.m, s = m.userData.s;
+    const dur = a.dir > 0 ? 650 : 260;
+    const t = Math.min(1, Math.max(0, (now - a.t0) / dur));
+    const k = reduce() ? (a.dir > 0 ? 1 : 0) : a.dir > 0 ? elastic(t) : 1 - t * t;
+    m.scale.set(Math.max(1e-4, s.x * k), Math.max(1e-4, s.y * k), Math.max(1e-4, s.z * k));
+    if (a.dir > 0 && !reduce()) m.position.y = (m.userData.y0 ??= m.position.y) + (1 - Math.min(1, t * 1.6)) * 0.5;
+    if (t >= 1 || reduce()) { if (a.dir < 0) m.removeFromParent(); else if (m.userData.y0 !== undefined) m.position.y = m.userData.y0; anims.splice(i, 1); }
+  }
+};
+
+/* ---------- giostra ---------- */
+const BUILDERS = [buildPizza, buildCalzone, buildBeer, buildTiramisu, buildCartoon];
+const slots = MODELS.map((cfg, i) => {
+  const slot = new THREE.Group(), tilt = new THREE.Group(), spin = new THREE.Group();
+  slot.userData.idx = i; tilt.rotation.x = cfg.tilt;
+  const proc = BUILDERS[i]();
+  // l'ombra resta ferma, il resto gira
+  const shadows = proc.children.filter(c => c.material === shadowMat);
+  shadows.forEach(s => tilt.add(s));
+  spin.add(proc); tilt.add(spin); slot.add(tilt); scene.add(slot);
+  return { slot, tilt, spin, proc, cfg, angle: i * 1.3 };
+});
+window.PizzaComposer && window.PizzaComposer.subscribe((d) => setToppings(d.ingredients));
+
+// prova i file GLB: se ci sono sostituiscono il modello costruito
+const loader = new GLTFLoader();
+const fitModel = (obj, size) => {
+  const box = new THREE.Box3().setFromObject(obj), dim = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  const s = size / Math.max(dim.x, dim.y * 0.9, dim.z);
+  obj.scale.setScalar(s); obj.position.set(-c.x * s, -box.min.y * s, -c.z * s);
+  obj.traverse(o => { if (o.isMesh && o.material) { o.material.envMapIntensity = 1; } });
+  const w = new THREE.Group(); w.add(obj); return w;
+};
+slots.forEach((s) => {
+  fetch(s.cfg.file, { method: 'HEAD' }).then(r => {
+    if (!r.ok || /text\/html/.test(r.headers.get('content-type') || '')) return;
+    loader.load(s.cfg.file, (gltf) => {
+      const model = fitModel(gltf.scene, s.cfg.size);
+      if (s.cfg.key === 'componi') {
+        // la pizza cartoon caricata tiene comunque gli ingredienti del compositore
+        const h = new THREE.Box3().setFromObject(model).max.y;
+        cartoon.group.position.y = h + 0.01; model.add(cartoon.group);
+      }
+      s.spin.remove(s.proc); s.spin.add(model); s.proc = model;
+    }, undefined, () => { /* file non valido: resta il modello costruito */ });
+  }).catch(() => { /* nessun file: resta il modello costruito */ });
+});
+
+/* ---------- dimensioni e inquadratura ---------- */
+let W = 1, H = 1, R = 2.2, shiftX = 0, shiftY = 0, curShiftX = 0, curShiftY = 0;
+const layout = () => {
+  W = canvas.clientWidth; H = canvas.clientHeight;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile() ? 1.75 : 2));
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H;
+  const m = mobile();
+  R = m ? 1.75 : 2.15;
+  // distanza: il modello davanti occupa ~45% dell'altezza (desktop) o ~72% della larghezza (mobile)
+  const fovY = THREE.MathUtils.degToRad(camera.fov);
+  const dist = m ? (2.3 / 0.74) / (2 * Math.tan(fovY / 2) * camera.aspect) : 2.3 / 0.46 / (2 * Math.tan(fovY / 2));
+  camera.position.set(0, dist * 0.2, dist);
+  camera.lookAt(0, 0.35, 0);
+  // spostamenti dell'inquadratura (in pixel): su mobile il modello sta nella metà alta; col compositore aperto si sposta nello spazio libero
+  const cmp = root.classList.contains('cmp-open');
+  shiftX = !m && cmp ? Math.min(440, W) / 2 : 0;
+  shiftY = m ? (cmp ? H * 0.27 : H * 0.11) : 0;
+  camera.updateProjectionMatrix();
+};
+document.addEventListener('stage:layout', layout);
+window.addEventListener('resize', layout);
+layout();
+
+// tocco: quale modello è stato toccato?
+const ray = new THREE.Raycaster();
+document.addEventListener('stage:tap', (e) => {
+  const v = new THREE.Vector2(e.detail.x + (curShiftX * 2 / W), e.detail.y - (curShiftY * 2 / H));
+  ray.setFromCamera(v, camera);
+  const hit = ray.intersectObjects(slots.map(s => s.slot), true).find(h => h.object.material !== shadowMat && h.object.visible);
+  let o = hit && hit.object, idx = -1;
+  while (o) { if (o.userData.idx !== undefined) { idx = o.userData.idx; break; } o = o.parent; }
+  S.tapItem(idx);
+});
+
+/* ---------- ciclo di disegno ---------- */
+const clock = new THREE.Clock();
+let t = 0;
+const tmpM = new THREE.Matrix4(), tmpP = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), tmpS = new THREE.Vector3();
+const frame = () => {
+  requestAnimationFrame(frame);
+  if (document.hidden) return;
+  const dt = Math.min(0.05, clock.getDelta());
+  const rm = reduce();
+  t += dt;
+  const rot = S.rot, vel = S.vel;
+  // inquadratura morbida
+  curShiftX += (shiftX - curShiftX) * Math.min(1, dt * 6);
+  curShiftY += (shiftY - curShiftY) * Math.min(1, dt * 6);
+  camera.setViewOffset(W, H, curShiftX, curShiftY, W, H);
+  slots.forEach((s, i) => {
+    const th = (i - rot) * Math.PI * 2 / MODELS.length;
+    const f = Math.pow(Math.max(0, Math.cos(th)), 2.5);   // 1 = davanti
+    s.slot.position.set(Math.sin(th) * R * (mobile() ? 1.05 : 0.66), -0.15 + f * 0.15 + (rm ? 0 : Math.sin(t * 1.3 + i) * 0.03 * f), (Math.cos(th) - 1) * R * (mobile() ? 1 : 1.25));
+    s.slot.scale.setScalar(0.5 + 0.5 * f);
+    // rotazione propria: lenta in attesa, più veloce mentre la giostra gira
+    s.angle += dt * (rm ? 0 : 0.22) + vel * dt * 2.4;
+    s.spin.rotation.y = s.angle;
+    s.tilt.rotation.x = s.cfg.tilt * (0.55 + 0.45 * f);
+  });
+  // bollicine
+  bubbles.forEach((b) => {
+    const L = b.userData.list, y0 = b.userData.y0, y1 = b.userData.y1;
+    L.forEach((q, k) => {
+      if (!rm) { q.y += dt * 0.18 * q.k; if (q.y > 1) q.y -= 1; }
+      tmpP.set(Math.cos(q.a + q.y * 2) * q.r, y0 + q.y * (y1 - y0), Math.sin(q.a + q.y * 2) * q.r);
+      tmpS.setScalar(q.s * (q.y > 0.94 ? (1 - q.y) / 0.06 : 1));
+      tmpM.compose(tmpP, tmpQ, tmpS); b.setMatrixAt(k, tmpM);
+    });
+    b.instanceMatrix.needsUpdate = true;
+  });
+  runAnims(performance.now());
+  renderer.render(scene, camera);
+};
+frame();
+root.classList.add('ready');
 </script>
 </body>
 </html>
