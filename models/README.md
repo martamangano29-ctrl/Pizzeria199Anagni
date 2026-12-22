@@ -1,6 +1,6 @@
 # Modelli 3D della pagina iniziale
 
-La giostra in home prova a caricare questi file. Se un file manca, il sito usa le illustrazioni dei piatti disegnate nel codice (SVG). Un file `.glb` caricato qui prende il posto dell'illustrazione e gira su sé stesso nella giostra.
+La giostra in home prova a caricare questi file. Se un file manca, il sito usa i modelli disegnati nel codice in stile fumetto (ombre a tre toni e contorno bordeaux). Un file `.glb` caricato qui prende il posto del modello disegnato: per restare coerente con il resto, conviene che abbia lo stesso stile.
 
 | File                     | Cosa rappresenta            | Stile      |
 |--------------------------|-----------------------------|------------|
