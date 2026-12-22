@@ -986,7 +986,7 @@ const MODELS = [
   { key: 'pizza', file: 'models/pizza.glb', size: 2.3, tilt: 0.62 },
   { key: 'calzone', file: 'models/calzone.glb', size: 2.2, tilt: 0.5 },
   { key: 'bibita', file: 'models/bibita.glb', size: 2.2, tilt: 0.06 },
-  { key: 'dolce', file: 'models/dolce.glb', size: 2.0, tilt: 0.34 },
+  { key: 'dolce', file: 'models/dolce.glb', size: 2.0, tilt: 0.42 },
   { key: 'componi', file: 'models/pizza-componibile.glb', size: 2.3, tilt: 0.7 }
 ];
 
@@ -1072,20 +1072,19 @@ const shadowTex = canvasTex(128, 128, (g, w, h) => {
 const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, fog: false });
 const contactShadow = (r, y = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), shadowMat); m.rotation.x = -Math.PI / 2; m.position.y = y + 0.002; m.renderOrder = -1; return m; };
 
-/* ---------- 1. PIZZA (foto reale come superficie) ---------- */
+/* ---------- 1. PIZZA (foto reale del locale come superficie) ---------- */
 const buildPizza = () => {
   const g = new THREE.Group();
-  // tagliere di legno
-  const board = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.17, 0.08, 96), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.62, color: 0xD9B08C }));
-  board.position.y = 0.04; g.add(board);
-  // disco con il cornicione leggermente rialzato: la foto è mappata dall'alto
-  const RINGS = 48, SEG = 160, R = 1.02;
+  // piatto piano bianco, come quello del locale
+  const plate = buildPlate(1.16, '#F6F2EC'); plate.scale.y = 0.45; g.add(plate);
+  // disco sottile con il bordo appena rialzato: la foto è mappata dall'alto
+  const RINGS = 56, SEG = 180, R = 1.03;
   const pos = [], uv = [], idx = [];
-  const h = (r) => { const t = r / R; let y = 0.05 + 0.012 * (1 - t * t); if (t > 0.86) y += 0.085 * Math.pow(Math.sin(Math.PI * Math.min(1, (t - 0.86) / 0.16)), 0.6); return y; };
+  const h = (r) => { const t = r / R; let y = 0.022 + 0.006 * (1 - t * t); if (t > 0.9) y += 0.032 * Math.pow(Math.sin(Math.PI * Math.min(1, (t - 0.9) / 0.1)), 0.55); return y; };
   pos.push(0, h(0), 0); uv.push(0.5, 0.5);
   for (let i = 1; i <= RINGS; i++) {
     const r = R * i / RINGS;
-    for (let j = 0; j < SEG; j++) { const a = j / SEG * Math.PI * 2, x = Math.cos(a) * r, z = Math.sin(a) * r; pos.push(x, h(r), z); uv.push(0.5 + 0.5 * x / R * 0.985, 0.5 - 0.5 * z / R * 0.985); }
+    for (let j = 0; j < SEG; j++) { const a = j / SEG * Math.PI * 2, x = Math.cos(a) * r, z = Math.sin(a) * r; pos.push(x, h(r), z); uv.push(0.5 + 0.5 * x / R * 0.99, 0.5 - 0.5 * z / R * 0.99); }
   }
   for (let j = 0; j < SEG; j++) idx.push(0, 1 + (j + 1) % SEG, 1 + j);
   for (let i = 1; i < RINGS; i++) for (let j = 0; j < SEG; j++) {
@@ -1096,16 +1095,16 @@ const buildPizza = () => {
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   geo.setIndex(idx); geo.computeVertexNormals();
-  const topMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0, map: doughTex, bumpScale: 2 });
-  const top = new THREE.Mesh(geo, topMat); top.position.y = 0.08; g.add(top);
-  new THREE.TextureLoader().load('img/pizza-forno.webp', (t) => {
+  const topMat = new THREE.MeshStandardMaterial({ color: 0xC9C9C9, roughness: 0.7, metalness: 0, alphaTest: 0.4, envMapIntensity: 0.45 });
+  const top = new THREE.Mesh(geo, topMat); top.position.y = 0.035; g.add(top);
+  new THREE.TextureLoader().load('img/pizza-3d.webp', (t) => {
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    topMat.map = t; topMat.bumpMap = t; topMat.bumpScale = 1.5; topMat.needsUpdate = true;
+    topMat.map = t; topMat.bumpMap = t; topMat.bumpScale = 1.2; topMat.needsUpdate = true;
   });
-  // bordo esterno dell'impasto
-  const edge = new THREE.Mesh(new THREE.CylinderGeometry(R, R * 0.97, 0.06, SEG, 1, true), new THREE.MeshStandardMaterial({ map: doughTex, roughness: 0.8 }));
-  edge.position.y = 0.11; g.add(edge);
-  g.add(contactShadow(1.5));
+  // bordo esterno: impasto bruciacchiato
+  const edge = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.995, R * 0.97, 0.04, SEG, 1, true), new THREE.MeshStandardMaterial({ color: 0x5E3A22, map: doughTex, roughness: 0.85 }));
+  edge.position.y = 0.05; g.add(edge);
+  g.add(contactShadow(1.55));
   return g;
 };
 
@@ -1257,36 +1256,61 @@ const buildBeer = () => {
   return g;
 };
 
-/* ---------- 4. DOLCE: fetta di tiramisù ---------- */
+/* ---------- 4. DOLCE: tiramisù nel barattolo di vetro (superficie dalla foto del locale) ---------- */
+const layersTex = canvasTex(1024, 256, (g, w, h) => {
+  // fascia laterale vista attraverso il vetro: savoiardi bagnati e crema al mascarpone, con bordi irregolari
+  const r = rand(91);
+  const band = (y0, y1, base, specks, amp) => {
+    g.fillStyle = base; g.beginPath(); g.moveTo(0, h);
+    for (let x = 0; x <= w; x += 12) g.lineTo(x, y0 + Math.sin(x * 0.011 + y0) * amp * 0.6 + Math.sin(x * 0.047 + y0 * 3) * amp * 0.3 + (r() - .5) * amp * 0.8);
+    g.lineTo(w, h); g.closePath(); g.fill();
+    g.save(); g.translate(0, y0); speckle(g, w, h - y0, specks[1], specks[0], 0.6, 2.4, 0.6, Math.floor(y0) + 3); g.restore();
+  };
+  g.fillStyle = '#F2DFAE'; g.fillRect(0, 0, w, h);
+  band(0, h, '#F2DFAE', [['#E0C68C', '#F2E2B6'], 300], 2);
+  band(64, h, '#6E4426', [['#5A341D', '#8A5A34', '#4A2A16'], 700], 10);
+  band(92, h, '#F0DCA8', [['#E6D099', '#F8EAC4'], 300], 7);
+  band(150, h, '#71462A', [['#5A341D', '#8A5A34'], 700], 11);
+  band(182, h, '#F0DCA8', [['#E6D099', '#F8EAC4'], 300], 8);
+  band(228, h, '#6A4226', [['#5A341D', '#8A5A34'], 400], 6);
+  // cacao sul bordo in alto
+  g.fillStyle = '#5A341D'; g.fillRect(0, 0, w, 6);
+  g.filter = 'blur(3px)'; g.drawImage(g.canvas, 0, 0); g.filter = 'none';
+  speckle(g, w, 30, 500, ['#4A2614', '#7E4A2C'], 0.6, 2, 0.8, 7);
+});
 const buildTiramisu = () => {
   const g = new THREE.Group();
-  g.add(buildPlate(1.15));
-  const W = 1.05, D = 0.9;
-  const layers = [
-    [0.13, new THREE.MeshStandardMaterial({ map: spongeTex, roughness: 0.85 })],
-    [0.17, new THREE.MeshStandardMaterial({ map: creamTex, roughness: 0.55 })],
-    [0.13, new THREE.MeshStandardMaterial({ map: spongeTex, roughness: 0.85 })],
-    [0.19, new THREE.MeshStandardMaterial({ map: creamTex, roughness: 0.55 })]
-  ];
-  let y = 0.03;
-  const slice = new THREE.Group();
-  layers.forEach(([h, mat], i) => {
-    const b = new THREE.Mesh(new RoundedBoxGeometry(W - i * 0.004, h, D - i * 0.004, 3, 0.025), mat);
-    b.position.y = y + h / 2; y += h - 0.005; slice.add(b);
+  // piattino con tovagliolo bianco
+  g.add(buildPlate(0.92, '#F3EEE6'));
+  const napkin = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.006, 1.3), new THREE.MeshStandardMaterial({ color: 0xFBF8F2, roughness: 0.95 }));
+  napkin.rotation.y = 0.5; napkin.position.y = 0.012; g.add(napkin);
+  const JR = 0.6, JH = 1.08, base = 0.02;
+  // contenuto: strati visibili di lato, superficie dalla foto
+  const contentH = 0.84, CR = JR - 0.045;
+  const side = new THREE.Mesh(new THREE.CylinderGeometry(CR, CR, contentH, 96, 1, true), new THREE.MeshStandardMaterial({ map: layersTex, roughness: 0.75, color: 0xFFFFFF, envMapIntensity: 0.4, emissive: 0xffffff, emissiveMap: layersTex, emissiveIntensity: 0.28 }));
+  side.position.y = base + 0.06 + contentH / 2;
+  layersTex.wrapS = THREE.RepeatWrapping; layersTex.repeat.set(1.5, 1);
+  const topMat = new THREE.MeshStandardMaterial({ color: 0xBDBDBD, roughness: 0.95, envMapIntensity: 0.4 });
+  const topGeo = new THREE.CircleGeometry(CR, 96); topGeo.rotateX(-Math.PI / 2);
+  // la CircleGeometry ha UV planari: la foto rotonda ci si appoggia sopra
+  const top = new THREE.Mesh(topGeo, topMat); top.position.y = base + 0.06 + contentH + 0.001;
+  new THREE.TextureLoader().load('img/tiramisu-3d.webp', (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); topMat.map = t; topMat.bumpMap = t; topMat.bumpScale = 2.5; topMat.needsUpdate = true; });
+  g.add(side, top);
+  // barattolo: vetro spesso con fondo pesante e filettatura sul collo
+  const prof = [[0, base], [JR - 0.06, base], [JR, base + 0.05], [JR, JH - 0.1], [JR - 0.03, JH - 0.08], [JR - 0.03, JH - 0.04], [JR - 0.01, JH - 0.02], [JR - 0.012, JH], [JR - 0.05, JH], [JR - 0.05, base + 0.1], [JR - 0.1, base + 0.06], [0, base + 0.06]];
+  const glassGeo = new THREE.LatheGeometry(prof.map(([x, y]) => new THREE.Vector2(x, y)), 128);
+  const glass = new THREE.Mesh(glassGeo, new THREE.MeshPhysicalMaterial({
+    color: 0xF4F7F2, roughness: 0.03, transparent: true, opacity: 0.1, clearcoat: 1, clearcoatRoughness: 0.02,
+    envMapIntensity: 2.2, specularIntensity: 1, side: THREE.DoubleSide, depthWrite: false
+  }));
+  glass.renderOrder = 4; g.add(glass);
+  // bordi del vetro più visibili (spessore che rifrange la luce)
+  const rimMat = new THREE.MeshPhysicalMaterial({ color: 0xE9EFE8, roughness: 0.05, transparent: true, opacity: 0.55, clearcoat: 1, envMapIntensity: 2.5, depthWrite: false });
+  [[JH - 0.012, 0.016], [JH - 0.06, 0.012], [JH - 0.1, 0.01], [base + 0.04, 0.03]].forEach(([y, r]) => {
+    const t = new THREE.Mesh(new THREE.TorusGeometry(JR - 0.02 + (y < 0.2 ? 0.01 : 0), r, 12, 128), rimMat);
+    t.rotation.x = Math.PI / 2; t.position.y = y; t.renderOrder = 5; g.add(t);
   });
-  // cacao in superficie
-  const top = new THREE.Mesh(new RoundedBoxGeometry(W - 0.01, 0.035, D - 0.01, 3, 0.015), new THREE.MeshStandardMaterial({ map: cocoaTex, roughness: 1, bumpMap: cocoaTex, bumpScale: 2 }));
-  top.position.y = y + 0.012; slice.add(top);
-  slice.rotation.y = 0.35; slice.scale.setScalar(0.82); g.add(slice);
-  // chicchi di caffè e una fogliolina di menta
-  const beanMat = new THREE.MeshStandardMaterial({ color: 0x3B2014, roughness: 0.35 });
-  [[0.72, 0.38], [0.86, 0.12], [-0.78, -0.42]].forEach(([x, z], i) => {
-    const b = new THREE.Mesh(new THREE.SphereGeometry(0.07, 18, 12), beanMat); b.scale.set(1, 0.55, 0.72); b.position.set(x, 0.055, z); b.rotation.y = i; g.add(b);
-  });
-  const leafShape = new THREE.Shape(); leafShape.moveTo(0, -0.12); leafShape.bezierCurveTo(0.09, -0.07, 0.09, 0.06, 0, 0.12); leafShape.bezierCurveTo(-0.09, 0.06, -0.09, -0.07, 0, -0.12);
-  const mint = new THREE.Mesh(new THREE.ShapeGeometry(leafShape, 10), new THREE.MeshStandardMaterial({ color: 0x5E8233, roughness: 0.45, side: THREE.DoubleSide }));
-  mint.rotation.set(-Math.PI / 2 + 0.2, 0, 1); mint.position.set(0.05, y * 0.82 + 0.04, 0.02); g.add(mint);
-  g.add(contactShadow(1.4));
+  g.add(contactShadow(1.35));
   return g;
 };
 
