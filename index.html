@@ -985,7 +985,7 @@ const mobile = () => matchMedia('(max-width: 759px)').matches;
 // File dei modelli: basta caricarli nella cartella /models con questi nomi
 const MODELS = [
   { key: 'pizza', file: 'models/pizza.glb', size: 2.3, tilt: 0.62 },
-  { key: 'calzone', file: 'models/calzone.glb', size: 2.2, tilt: 0.32 },
+  { key: 'calzone', file: 'models/calzone.glb', size: 2.2, tilt: 0.5 },
   { key: 'bibita', file: 'models/bibita.glb', size: 2.2, tilt: 0.06 },
   { key: 'dolce', file: 'models/dolce.glb', size: 2.0, tilt: 0.34 },
   { key: 'componi', file: 'models/pizza-componibile.glb', size: 2.3, tilt: 0.7 }
@@ -1110,59 +1110,96 @@ const buildPizza = () => {
   return g;
 };
 
-/* ---------- 2. CALZONE ---------- */
+/* ---------- 2. CALZONE (dalla foto: sagoma ritagliata e "gonfiata" in 3D) ---------- */
+// Costruisce un rilievo dalla trasparenza di una foto ritagliata: più lontano dal bordo = più alto.
+// Riutilizzabile per altri piatti fotografati dall'alto (img con sfondo trasparente).
+const buildFromPhoto = (url, { width = 2.2, height = 0.5, power = 0.55, under = 0.06, grid = 200 } = {}) => {
+  const g = new THREE.Group();
+  const img = new Image();
+  img.onload = () => {
+    const gw = grid, gh = Math.max(8, Math.round(grid * img.height / img.width));
+    const c = document.createElement('canvas'); c.width = gw; c.height = gh;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0, gw, gh);
+    const A = x.getImageData(0, 0, gw, gh).data;
+    const inside = new Uint8Array(gw * gh);
+    for (let k = 0; k < gw * gh; k++) inside[k] = A[k * 4 + 3] > 110 ? 1 : 0;
+    // distanza dal bordo (chamfer a due passate)
+    const D = new Float32Array(gw * gh), INF = 1e9;
+    for (let k = 0; k < gw * gh; k++) D[k] = inside[k] ? INF : 0;
+    const at = (i, j) => (i < 0 || j < 0 || i >= gw || j >= gh) ? 0 : D[j * gw + i];
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const k = j * gw + i; if (!D[k]) continue; D[k] = Math.min(D[k], at(i - 1, j) + 1, at(i, j - 1) + 1, at(i - 1, j - 1) + 1.414, at(i + 1, j - 1) + 1.414); }
+    for (let j = gh - 1; j >= 0; j--) for (let i = gw - 1; i >= 0; i--) { const k = j * gw + i; if (!D[k]) continue; D[k] = Math.min(D[k], at(i + 1, j) + 1, at(i, j + 1) + 1, at(i + 1, j + 1) + 1.414, at(i - 1, j + 1) + 1.414); }
+    // ammorbidisce la cresta centrale
+    let F = D;
+    for (let p = 0; p < 4; p++) {
+      const N = new Float32Array(gw * gh);
+      for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+        const k = j * gw + i; if (!inside[k]) continue;
+        let s = 0, n = 0;
+        for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const ii = i + di, jj = j + dj; if (ii < 0 || jj < 0 || ii >= gw || jj >= gh) continue; s += F[jj * gw + ii]; n++; }
+        N[k] = s / n;
+      }
+      F = N;
+    }
+    let dmax = 0; for (let k = 0; k < gw * gh; k++) dmax = Math.max(dmax, F[k]);
+    // vertici ai vertici delle celle: altezza = media delle celle vicine
+    const VW = gw + 1, VH = gh + 1, depth = width * gh / gw;
+    const hv = new Float32Array(VW * VH), use = new Uint8Array(VW * VH);
+    for (let j = 0; j < VH; j++) for (let i = 0; i < VW; i++) {
+      let s = 0, n = 0, any = 0;
+      for (const [di, dj] of [[-1, -1], [0, -1], [-1, 0], [0, 0]]) { const ii = i + di, jj = j + dj; if (ii < 0 || jj < 0 || ii >= gw || jj >= gh) { n++; continue; } const k = jj * gw + ii; s += inside[k] ? F[k] : 0; n++; any |= inside[k]; }
+      hv[j * VW + i] = Math.pow(Math.max(0, s / n) / dmax, power); use[j * VW + i] = any;
+    }
+    const mk = (sign, amp) => {
+      const pos = new Float32Array(VW * VH * 3), uv = new Float32Array(VW * VH * 2), idx = [];
+      for (let j = 0; j < VH; j++) for (let i = 0; i < VW; i++) {
+        const v = j * VW + i;
+        pos[v * 3] = (i / gw - 0.5) * width; pos[v * 3 + 1] = sign * hv[v] * amp; pos[v * 3 + 2] = (j / gh - 0.5) * depth;
+        uv[v * 2] = i / gw; uv[v * 2 + 1] = 1 - j / gh;
+      }
+      for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+        if (!inside[j * gw + i] && !(inside[j * gw + Math.max(0, i - 1)] || inside[j * gw + Math.min(gw - 1, i + 1)] || (j > 0 && inside[(j - 1) * gw + i]) || (j < gh - 1 && inside[(j + 1) * gw + i]))) continue;
+        const a = j * VW + i, b = a + 1, c2 = a + VW, d = c2 + 1;
+        if (sign > 0) idx.push(a, c2, b, b, c2, d); else idx.push(a, b, c2, b, d, c2);
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      geo.setIndex(idx); geo.computeVertexNormals(); return geo;
+    };
+    const tex = new THREE.Texture(img); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); tex.needsUpdate = true;
+    const top = new THREE.Mesh(mk(1, height), new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, roughness: 0.62, bumpMap: tex, bumpScale: 1.4 }));
+    const bottom = new THREE.Mesh(mk(-1, under), new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, roughness: 0.8, color: 0xC9A27E }));
+    // ombra morbida con la stessa sagoma, appoggiata sul piatto
+    const sc = document.createElement('canvas'); sc.width = 256; sc.height = Math.round(256 * img.height / img.width) + 0;
+    const pad = 24, sh = document.createElement('canvas'); sh.width = sc.width + pad * 2; sh.height = sc.height + pad * 2;
+    const sx = sc.getContext('2d'); sx.drawImage(img, 0, 0, sc.width, sc.height); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = '#fff'; sx.fillRect(0, 0, sc.width, sc.height);
+    const hx = sh.getContext('2d'); hx.fillStyle = '#000'; hx.fillRect(0, 0, sh.width, sh.height); hx.filter = 'blur(7px)'; hx.drawImage(sc, pad, pad);
+    const shTex = new THREE.CanvasTexture(sh);
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(width * sh.width / sc.width, depth * sh.height / sc.height), new THREE.MeshBasicMaterial({ color: 0x421521, alphaMap: shTex, transparent: true, opacity: 0.5, depthWrite: false }));
+    shadow.rotation.x = -Math.PI / 2; shadow.position.set(0.04, -under + 0.004, 0.05); shadow.renderOrder = 0;
+    g.add(shadow, top, bottom);
+    g.position.y = under;
+  };
+  img.src = url;
+  return g;
+};
+
 const buildCalzone = () => {
   const g = new THREE.Group();
-  const doughMat = new THREE.MeshStandardMaterial({ map: doughTex, color: 0xE2A262, bumpMap: doughBump, bumpScale: 1.2, roughness: 0.7 });
-  const crimpMat = new THREE.MeshStandardMaterial({ map: doughTex, color: 0xC98444, bumpMap: doughBump, bumpScale: 1.2, roughness: 0.7 });
-  // mezzaluna: ellissoide deformato (piega arrotondata dietro, bordo chiuso davanti)
-  const geo = new THREE.SphereGeometry(1, 128, 64);
-  const p = geo.attributes.position, v = new THREE.Vector3();
-  for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i);
-    let { x, y, z } = v;
-    z = z < 0 ? z * 0.42 : z * 0.86;             // piega più corta
-    const along = Math.max(0, z) / 0.86;          // 0 = piega, 1 = bordo chiuso
-    y = y > 0 ? y * (0.46 - 0.2 * along * along) : y * 0.11;
-    x *= 1.02 - 0.12 * along * along;
-    p.setXYZ(i, x, y + 0.13, z - 0.18);
-  }
-  geo.computeVertexNormals();
-  const body = new THREE.Mesh(geo, doughMat); g.add(body);
-  // bordo pizzicato lungo la mezzaluna
-  const crimpGeo = new THREE.SphereGeometry(0.105, 16, 10);
-  const crimp = new THREE.InstancedMesh(crimpGeo, crimpMat, 34);
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
-  for (let i = 0; i < 34; i++) {
-    const a = Math.PI * (0.03 + 0.94 * i / 33);
-    const x = Math.cos(a) * 0.95, z = Math.sin(a) * 0.86 * 0.98 - 0.18;
-    q.setFromEuler(new THREE.Euler(0, -a + Math.PI / 2, 0.5));
-    sc.set(1.7, 0.95, 1.15);
-    m4.compose(new THREE.Vector3(x, 0.14, z), q, sc); crimp.setMatrixAt(i, m4);
-  }
-  g.add(crimp);
-  // un filo di pomodoro e basilico sopra
-  const sauceMat = new THREE.MeshStandardMaterial({ color: 0x9E2814, roughness: 0.3 });
-  const r = rand(77);
-  for (let i = 0; i < 5; i++) {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(0.07 + r() * 0.04, 20, 10), sauceMat);
-    s.scale.set(1.8, 0.25, 0.8); s.rotation.y = (r() - .5) * .8; s.position.set(-0.45 + i * 0.22 + (r() - .5) * .1, 0.58 - Math.abs(i - 2) * 0.03, -0.12 + (r() - .5) * .15); g.add(s);
-  }
-  const leafShape = new THREE.Shape(); leafShape.moveTo(0, -0.16); leafShape.bezierCurveTo(0.12, -0.1, 0.12, 0.08, 0, 0.16); leafShape.bezierCurveTo(-0.12, 0.08, -0.12, -0.1, 0, -0.16);
-  const leaf = new THREE.Mesh(new THREE.ShapeGeometry(leafShape, 12), new THREE.MeshStandardMaterial({ color: 0x4E7A2A, roughness: 0.4, side: THREE.DoubleSide }));
-  leaf.rotation.set(-Math.PI / 2 + 0.25, 0, 0.6); leaf.position.set(0.12, 0.62, -0.1); g.add(leaf);
-  // piatto in ceramica
-  g.add(buildPlate(1.35));
-  g.add(contactShadow(1.6));
+  const calz = buildFromPhoto('img/calzone-3d.webp', { width: 2.25, height: 0.5, power: 0.5, under: 0.05, grid: 280 });
+  calz.rotation.y = 0; g.add(calz);
+  // piatto bianco come nella foto (il calzone sborda, come quello vero)
+  const plate = buildPlate(0.95, '#F4EEE6'); plate.position.y = -0.03; plate.scale.y = 0.5; g.add(plate);
+  g.add(contactShadow(1.5, -0.05));
   return g;
 };
 
 // piatto: profilo ruotato (con filetto terracotta sul bordo)
-const buildPlate = (R) => {
+const buildPlate = (R, tint) => {
   const pts = [[0, 0.0], [R * 0.62, 0.0], [R * 0.66, 0.03], [R * 0.7, 0.05], [R * 0.93, 0.1], [R, 0.13], [R * 1.005, 0.115], [R * 0.95, 0.08], [R * 0.7, 0.025], [R * 0.66, 0.012], [R * 0.6, 0.008], [0, 0.008]]
     .map(([x, y]) => new THREE.Vector2(x, y));
   const geo = new THREE.LatheGeometry(pts.reverse(), 96);
-  const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map: plateTex, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.12, side: THREE.DoubleSide }));
+  const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map: tint ? null : plateTex, color: tint || 0xffffff, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.12, side: THREE.DoubleSide }));
   m.position.y = -0.02;
   return m;
 };

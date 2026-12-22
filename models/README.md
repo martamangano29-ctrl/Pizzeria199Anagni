@@ -31,3 +31,7 @@ App gratuite: **Polycam**, **Luma AI** o **RealityScan** (iPhone e Android).
 6. Rinominate il file come nella tabella sopra e caricatelo in questa cartella (su GitHub: "Add file" → "Upload files").
 
 Vetro e liquidi trasparenti (bicchieri, bottiglie) non vengono bene in scansione: per la bibita meglio una bottiglia o una lattina opaca, oppure tenere il modello costruito nel codice.
+
+## Senza scansione: piatto ricostruito da una foto
+
+Il calzone è costruito dalla foto `img/calzone-3d.webp` (ritagliata, con sfondo trasparente): il sito la "gonfia" in 3D seguendo la sagoma (funzione `buildFromPhoto` nello script 3D). Lo stesso metodo vale per altri piatti fotografati dall'alto, con luce uniforme e il piatto intero nell'inquadratura.
