@@ -1078,11 +1078,12 @@ void main(){
 }`;
 const celCache = new Map();
 const cel = (hex, o = {}) => {
-  const key = hex + '|' + [o.gloss, o.rim, o.opacity, o.stripe, o.side, o.map && o.map.uuid].join('|');
+  const key = hex + '|' + [o.gloss, o.rim, o.opacity, o.stripe, o.side, o.map && o.map.uuid, o.soft].join('|');
   if (celCache.has(key)) return celCache.get(key);
   const lit = hx(hex);
   const mid = lit.clone().multiplyScalar(0.84).lerp(new THREE.Vector3(lit.x * 0.92, lit.y * 0.74, lit.z * 0.66), 0.4);
-  const dark = lit.clone().multiplyScalar(0.6).lerp(BXv, 0.3);
+  let dark = lit.clone().multiplyScalar(0.6).lerp(BXv, 0.3);
+  if (o.soft) { mid.copy(lit).multiplyScalar(0.95).lerp(new THREE.Vector3(1, 0.86, 0.7), 0.08); dark = lit.clone().multiplyScalar(0.82).lerp(new THREE.Vector3(0.85, 0.66, 0.55), 0.25); }
   const op = o.opacity ?? 1;
   const m = new THREE.ShaderMaterial({
     uniforms: {
@@ -1313,21 +1314,40 @@ const buildBeer = () => {
   // manico
   const handle = M(new THREE.TorusGeometry(0.33, 0.075, 16, 40, Math.PI * 1.15), '#F3EEE2', { opacity: 0.8, stripe: 1, rim: 0.8, line: 1.1 });
   handle.rotation.z = -Math.PI / 2 - 0.08; handle.position.set(rOut(0.5) + 0.06, B + H * 0.52, 0); handle.renderOrder = 3; g.add(handle);
-  // schiuma: nuvola che trabocca, con due colature
-  const foamMat = '#FFF9EE';
+  // schiuma: una sola nuvola soffice a sbuffi che trabocca dal bordo, con colature a goccia
   const fy = B + 0.14 + H * 0.72;
-  const cap = M(new THREE.SphereGeometry(rOut(0.95), 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), foamMat, { rim: 0.3, line: 1.1 });
-  cap.scale.y = 0.42; cap.position.y = fy + 0.04; g.add(cap);
-  const blob = new THREE.SphereGeometry(0.15, 20, 14);
-  for (let i = 0; i < 9; i++) {
-    const a = i / 9 * Math.PI * 2 + 0.3;
-    const m = M(blob, foamMat, { rim: 0.3, line: 1 });
-    m.position.set(Math.cos(a) * rOut(0.95) * 0.85, fy + 0.1 + (i % 3) * 0.03, Math.sin(a) * rOut(0.95) * 0.85); m.scale.set(1, 0.8, 1); g.add(m);
+  const FR = rOut(0.95) + 0.015;
+  // strato di schiuma fine visto attraverso il vetro, tra birra e cappello
+  const band = M(new THREE.CylinderGeometry(rOut(0.9) - 0.045, rOut(0.82) - 0.045, 0.1, 48), '#FFF2D6', { rim: 0.3, line: 0 });
+  band.position.y = fy - 0.03; g.add(band);
+  const fr = rand(77), centers = [];
+  for (let k = 0; k < 24; k++) { const a = fr() * Math.PI * 2, el = 0.05 + fr() * 1.3; centers.push(new THREE.Vector3(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el)).normalize()); }
+  const fgeo = new THREE.SphereGeometry(1, 72, 36, 0, Math.PI * 2, 0, Math.PI * 0.62);
+  const fp = fgeo.attributes.position, d = new THREE.Vector3();
+  for (let k = 0; k < fp.count; k++) {
+    d.fromBufferAttribute(fp, k);
+    let bump = 0;
+    centers.forEach((c, n) => { const t = (d.dot(c) - 0.86) / 0.14; if (t > 0) bump = Math.max(bump, Math.sqrt(t) * 0.03); });
+    const r = FR * (1 + bump);
+    fp.setXYZ(k, d.x * r, Math.max(d.y, -0.18) * r * 0.42, d.z * r);
   }
-  const top = M(blob, foamMat, { rim: 0.3, line: 1 }); top.position.set(-0.05, fy + 0.22, 0.02); top.scale.set(1.6, 1, 1.5); g.add(top);
-  [[-0.9, 0.22], [0.5, 0.14]].forEach(([a, len]) => {
-    const drip = M(new THREE.CapsuleGeometry(0.045, len, 6, 12), foamMat, { rim: 0.3, line: 0.9 });
-    drip.position.set(Math.cos(a) * (rOut(0.9) + 0.01), fy - len / 2 + 0.02, Math.sin(a) * (rOut(0.9) + 0.01)); g.add(drip);
+  fgeo.computeVertexNormals();
+  const foamTex = canvasTex(256, 256, (g2, w, h) => { g2.fillStyle = '#ffffff'; g2.fillRect(0, 0, w, h); blobs(g2, w, h, 90, ['#F2E8D8'], 1, 2.5, 78, 0.8); });
+  const cap = M(fgeo, '#FFF9EF', { map: foamTex, rim: 0.35, gloss: 0.15, line: 1.1, soft: 1 });
+  cap.position.y = fy + 0.03; g.add(cap);
+  // sbuffi tondi di grandezze diverse: corona che deborda + qualcuno sopra
+  const puff = new THREE.SphereGeometry(1, 24, 16);
+  const pr = rand(79);
+  const addPuff = (x, y, z, r) => { const m = M(puff, '#FFF9EF', { map: foamTex, rim: 0.35, gloss: 0.2, line: 0.9, soft: 1 }); m.position.set(x, y, z); m.scale.set(r, r * 0.85, r); g.add(m); };
+  for (let k = 0; k < 13; k++) { const a = k / 13 * Math.PI * 2 + pr() * 0.3, rr = FR * (0.86 + pr() * 0.1); addPuff(Math.cos(a) * rr, fy + 0.1 + pr() * 0.05, Math.sin(a) * rr, 0.1 + pr() * 0.06); }
+  for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 + pr(), rr = 0.18 + pr() * 0.14; addPuff(Math.cos(a) * rr, fy + 0.2 + pr() * 0.04, Math.sin(a) * rr, 0.11 + pr() * 0.05); }
+  addPuff(-0.04, fy + 0.27, 0.02, 0.15);
+  // colature: gocce che scendono lungo il vetro, sottili in alto e tonde in fondo
+  const dripGeo = (len) => new THREE.LatheGeometry([[0.001, 0], [0.04, 0.012], [0.05, 0.04], [0.036, 0.09], [0.026, len * 0.6], [0.03, len]].map(([x, y]) => new THREE.Vector2(x, y)), 18);
+  [[-1.0, 0.26], [0.35, 0.16], [2.1, 0.2]].forEach(([a, len]) => {
+    const dr = M(dripGeo(len), '#FFF9EF', { rim: 0.3, line: 0.9, soft: 1 });
+    const rr = rOut(0.86) + 0.012;
+    dr.position.set(Math.cos(a) * rr, fy + 0.04 - len, Math.sin(a) * rr); g.add(dr);
   });
   g.add(contactShadow(0.95));
   g.scale.setScalar(0.88);
@@ -1336,8 +1356,8 @@ const buildBeer = () => {
 
 /* ---------- 4. DOLCE: il vostro tiramisù nel barattolo di vetro ---------- */
 const cocoaTex = canvasTex(256, 256, (g, w, h) => {
-  g.fillStyle = '#8A5230'; g.fillRect(0, 0, w, h);
-  blobs(g, w, h, 260, ['#6E3B20', '#9A6038', '#7E4628'], 2, 7, 41, 0.85);
+  g.fillStyle = '#93603C'; g.fillRect(0, 0, w, h);
+  blobs(g, w, h, 900, ['#7E4B2C', '#A87250', '#6F3F24'], 0.8, 2.4, 41, 0.7);
 });
 const spongeTex = canvasTex(256, 128, (g, w, h) => {
   g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
@@ -1388,31 +1408,42 @@ const buildTiramisu = () => {
       }
     }
   });
-  // superficie al cacao: cupoletta irregolare, non piatta
+  // superficie: cacao in polvere steso con la spatola (onde a spirale), qualche ricciolo di cioccolato
   const top = bnd[H.length](0);
-  const dome = new THREE.SphereGeometry(CR - 0.008, 64, 14, 0, Math.PI * 2, 0, Math.PI / 2);
-  const dp = dome.attributes.position;
-  for (let k = 0; k < dp.count; k++) {
-    const x = dp.getX(k), z = dp.getZ(k), yy = dp.getY(k);
-    dp.setY(k, yy * 0.14 + 0.012 * noise2(x * 2, z * 2, 4) * (yy / CR));
+  const sgeo = new THREE.RingGeometry(0.002, CR - 0.006, 120, 30);
+  sgeo.rotateX(-Math.PI / 2);
+  const sp = sgeo.attributes.position;
+  for (let k = 0; k < sp.count; k++) {
+    const x = sp.getX(k), z = sp.getZ(k), r = Math.hypot(x, z) / CR, a = Math.atan2(z, x);
+    const swirl = Math.sin(r * 26 + a * 1.0) * 0.5 + 0.5;
+    const ridge = Math.pow(swirl, 3) * 0.03 * Math.sin(Math.min(1, r * 1.1) * Math.PI) ;
+    sp.setY(k, 0.045 * (1 - r * r) + ridge + 0.006 * noise2(x * 3, z * 3, 7));
   }
-  dome.computeVertexNormals();
-  const cocoa = M(dome, '#FFFFFF', { map: cocoaTex, rim: 0.2, line: 0 });
-  cocoa.position.y = top - 0.01; g.add(cocoa);
-  // ciuffi di mascarpone che spuntano dal cacao, spolverati
-  [[-0.18, 0.12, 0.1, 1.2], [0.14, -0.2, 0.07, 0.9], [0.24, 0.16, 0.05, 0.8]].forEach(([x, z, r0, sc], k) => {
-    const geo = new THREE.SphereGeometry(r0, 20, 12), q = geo.attributes.position;
-    for (let n = 0; n < q.count; n++) { const yy = q.getY(n); q.setY(n, yy + Math.max(0, yy) * 0.6 * Math.sin(q.getX(n) * 40 + k)); }
-    geo.computeVertexNormals();
-    const d = M(geo, '#FBEBC4', { rim: 0.4, gloss: 0.25, line: 0.6 });
-    d.scale.set(1.3 * sc, 0.95, 1.05 * sc); d.position.set(x, top + 0.03, z); g.add(d);
-    const dust = new THREE.Mesh(geo, cel('#FFFFFF', { map: cocoaTex, rim: 0, opacity: 0.25 }));
-    dust.scale.set(1.31 * sc, 0.96, 1.06 * sc); dust.position.set(x + 0.012, top + 0.034, z + 0.012); g.add(dust);
+  sgeo.computeVertexNormals();
+  const topTex = canvasTex(512, 512, (g2, w, h) => {
+    g2.fillStyle = '#93603C'; g2.fillRect(0, 0, w, h);
+    blobs(g2, w, h, 2600, ['#7E4B2C', '#A87250', '#6F3F24'], 0.8, 2.6, 41, 0.7);
+    // sulle creste lasciate dalla spatola il cacao si è tolto: affiora la crema
+    const q = rand(93); g2.lineCap = 'round';
+    for (let k = 0; k < 5; k++) {
+      const a0 = q() * Math.PI * 2, span = 0.6 + q() * 1.1;
+      g2.strokeStyle = q() < 0.5 ? '#F7E3B4' : '#EFD39C'; g2.lineWidth = 4 + q() * 5; g2.beginPath();
+      for (let n = 0; n <= 30; n++) {
+        const a = a0 + span * n / 30;
+        let r = ((Math.PI / 2 - a) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) / 26 + (Math.floor(q() * 0) + 1 + k % 3) * Math.PI * 2 / 26;
+        r = Math.min(r, 0.9);
+        const x = (Math.cos(a) * r + 1) / 2 * w, y = (1 - (Math.sin(a) * r + 1) / 2) * h;
+        n ? g2.lineTo(x, y) : g2.moveTo(x, y);
+      }
+      g2.stroke();
+    }
   });
+  const cocoa = M(sgeo, '#FFFFFF', { map: topTex, rim: 0.25, gloss: 0, line: 0 });
+  cocoa.position.y = top - 0.005; g.add(cocoa);
   // cacao rimasto sulla parete del vetro
   const smH = 0.07;
   const smear = new THREE.Mesh(new THREE.CylinderGeometry(JR - 0.04, JR - 0.04, smH, 72, 1, true), cel('#A87452', { side: THREE.BackSide, opacity: 0.45, rim: 0 }));
-  smear.position.y = top + 0.06; g.add(smear);
+  smear.position.y = top + 0.075; g.add(smear);
   // parete interna sopra il dolce
   const wallH = JH - (top + 0.03);
   const wall = new THREE.Mesh(new THREE.CylinderGeometry(JR - 0.035, JR - 0.035, wallH, 72, 1, true), cel('#EEF2EA', { side: THREE.BackSide, rim: 0, stripe: 0 }));
