@@ -971,6 +971,8 @@ else if (h === 'componi') Sheets.open('cmp');
    ========================================================= */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -1373,6 +1375,11 @@ window.PizzaComposer && window.PizzaComposer.subscribe((d) => setToppings(d.ingr
 
 // prova i file GLB: se ci sono sostituiscono il modello costruito
 const loader = new GLTFLoader();
+// file compressi (Draco o Meshopt), tipici delle esportazioni delle app di scansione
+const draco = new DRACOLoader();
+draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
+loader.setDRACOLoader(draco);
+loader.setMeshoptDecoder(MeshoptDecoder);
 const fitModel = (obj, size) => {
   const box = new THREE.Box3().setFromObject(obj), dim = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
   const s = size / Math.max(dim.x, dim.y * 0.9, dim.z);
