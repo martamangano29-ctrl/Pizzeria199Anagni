@@ -1,6 +1,6 @@
 # Modelli 3D della pagina iniziale
 
-La giostra in home prova a caricare questi file. Se un file manca, il sito usa il modello costruito nel codice (nessun errore visibile per chi naviga).
+La giostra in home prova a caricare questi file. Se un file manca, il sito usa i modelli disegnati nel codice in stile fumetto (ombre a tre toni e contorno bordeaux). Un file `.glb` caricato qui prende il posto del modello disegnato: per restare coerente con il resto, conviene che abbia lo stesso stile.
 
 | File                     | Cosa rappresenta            | Stile      |
 |--------------------------|-----------------------------|------------|
@@ -32,6 +32,3 @@ App gratuite: **Polycam**, **Luma AI** o **RealityScan** (iPhone e Android).
 
 Vetro e liquidi trasparenti (bicchieri, bottiglie) non vengono bene in scansione: per la bibita meglio una bottiglia o una lattina opaca, oppure tenere il modello costruito nel codice.
 
-## Senza scansione: piatto ricostruito da una foto
-
-Il calzone è costruito dalla foto `img/calzone-3d.webp` (ritagliata, con sfondo trasparente): il sito la "gonfia" in 3D seguendo la sagoma (funzione `buildFromPhoto` nello script 3D). Lo stesso metodo vale per altri piatti fotografati dall'alto, con luce uniforme e il piatto intero nell'inquadratura.
