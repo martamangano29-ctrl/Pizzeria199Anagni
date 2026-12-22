@@ -1190,7 +1190,18 @@ const pizzaTopping = (group, rmax, seed, nLeaf = 11, nSaus = 24) => {
     group.add(s);
   }
 };
-// "La 199": base bianca, crudo, rucola e stracciata di bufala, distribuiti in modo ordinato
+// punti distribuiti in modo uniforme nel disco (spirale aurea + distanza minima), con un po' di naturalezza
+const evenPoints = (n, rmax, minD, seed, avoid = []) => {
+  const r = rand(seed), out = [];
+  for (let k = 0; k < n * 6 && out.length < n; k++) {
+    const a = k * 2.39996 + seed, d = Math.sqrt((k % n + 0.5) / n) * rmax;
+    const p = [Math.cos(a) * d + (r() - 0.5) * 0.06, Math.sin(a) * d + (r() - 0.5) * 0.06];
+    if (Math.hypot(p[0], p[1]) > rmax) continue;
+    if (out.concat(avoid).every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > minD)) out.push(p);
+  }
+  return out;
+};
+// la vostra bianca: fior di latte, friarielli e salsiccia, ben distribuiti
 const buildPizza = () => {
   const g = new THREE.Group();
   g.add(plate(1.2));
@@ -1198,60 +1209,34 @@ const buildPizza = () => {
   crust.rotation.x = Math.PI / 2; crust.scale.z = 0.8; crust.position.y = 0.1; g.add(crust);
   const base = M(new THREE.CylinderGeometry(0.95, 0.95, 0.05, 96), '#FAEFD2', { map: cheeseTex, line: 0 });
   base.position.y = 0.085; g.add(base);
+  const r = rand(5);
+  // fior di latte fuso
+  const lump = new THREE.SphereGeometry(0.16, 20, 12);
+  evenPoints(8, 0.66, 0.36, 3).forEach(([x, z]) => {
+    const m = M(lump, '#FFF5DE', { rim: 0.4, line: 0.6 }); m.position.set(x, 0.11, z); m.scale.set(1 + r() * 0.3, 0.12, 0.85 + r() * 0.25); m.rotation.y = r() * 6; g.add(m);
+  });
   const top = new THREE.Group(); top.position.y = 0.11; g.add(top);
-  const r = rand(199);
-  const crudoTex = (c) => canvasTex(256, 128, (g2, w, h) => {
-    g2.fillStyle = c; g2.fillRect(0, 0, w, h);
-    g2.fillStyle = '#C9564E'; for (let n = 0; n < 6; n++) { g2.globalAlpha = 0.35; g2.fillRect(0, h * (0.2 + n * 0.1), w, 3); } g2.globalAlpha = 1;
-    g2.fillStyle = '#FCE9E0'; g2.fillRect(0, h * 0.84, w, h * 0.16);   // bordo di grasso
-    g2.fillStyle = '#F3CFC2'; g2.fillRect(0, h * 0.8, w, h * 0.04);
-  });
-  const crudoTexA = crudoTex('#DE7A6E'), crudoTexB = crudoTex('#D56C62');
-  // prosciutto crudo: 6 fette sottili adagiate a onde, con il bordo di grasso
-  const slice = (seed) => {
-    const q = rand(seed);
-    const geo = new THREE.PlaneGeometry(0.5, 0.21, 36, 8); geo.rotateX(-Math.PI / 2);
-    const p = geo.attributes.position;
-    for (let k = 0; k < p.count; k++) {
-      const x = p.getX(k), z = p.getZ(k);
-      const w = 1 - Math.pow(Math.abs(x) / 0.25, 4) * 0.45;            // estremità più strette
-      p.setZ(k, z * w + 0.03 * Math.sin(x * 7));                       // leggera curva
-      p.setY(k, 0.04 * (0.5 + 0.5 * Math.sin(x * 22 + q() * 0.3)) + 0.012 * (z / 0.1) ** 2);
+  // friarielli: 9 ciuffi separati
+  const leafPts = evenPoints(9, 0.68, 0.36, 11);
+  leafPts.forEach(([cx, cz]) => {
+    for (let k = 0; k < 5; k++) {
+      const l = M(LEAF, ['#2E5A22', '#3B6C2A', '#46792F'][k % 3], { rim: 0.7, gloss: 0.3, line: 0.7 });
+      const a2 = k / 5 * Math.PI * 2 + r();
+      l.position.set(cx + Math.cos(a2) * 0.05, 0.015 + k * 0.008, cz + Math.sin(a2) * 0.05);
+      l.rotation.set((r() - .5) * 0.6, -a2 + Math.PI / 2, (r() - .5) * 0.6);
+      l.scale.set(1 + r() * 0.3, 1, 1.25 + r() * 0.35); top.add(l);
     }
-    geo.computeVertexNormals();
-    return geo;
-  };
-  for (let k = 0; k < 6; k++) {
-    const a = k / 6 * Math.PI * 2 + 0.25, d = 0.6;
-    const h = new THREE.Group(); h.position.set(Math.cos(a) * d, 0.012, Math.sin(a) * d); h.rotation.y = -a + Math.PI / 2 + (r() - 0.5) * 0.5;
-    const geo = slice(300 + k);
-    const meat = M(geo, '#FFFFFF', { map: k % 2 ? crudoTexA : crudoTexB, gloss: 0.35, rim: 0.5, line: 1, side: THREE.DoubleSide });
-    h.add(meat);
-    top.add(h);
-  }
-  // stracciata: 5 cucchiaiate sull'anello interno, una al centro
-  const strac = new THREE.SphereGeometry(0.13, 24, 14), sp = strac.attributes.position;
-  for (let k = 0; k < sp.count; k++) { const y = sp.getY(k), x = sp.getX(k), z = sp.getZ(k); const w = 1 + 0.18 * Math.sin(x * 40) * Math.cos(z * 37); sp.setXYZ(k, x * w, y, z * w); }
-  strac.computeVertexNormals();
-  [[0, 0]].concat([0, 1, 2, 3, 4].map(k => { const a = k / 5 * Math.PI * 2 + 0.85; return [Math.cos(a) * 0.32, Math.sin(a) * 0.32]; })).forEach(([x, z]) => {
-    const m = M(strac, '#FFFCF3', { gloss: 0.45, rim: 0.35, line: 0.8, soft: 1 });
-    m.position.set(x, 0.03, z); m.scale.set(1 + r() * 0.2, 0.42, 0.9 + r() * 0.2); m.rotation.y = r() * 6; top.add(m);
   });
-  // rucola a crudo: foglie sparse in modo uniforme, mai ammucchiate
-  const pts = [];
-  for (let k = 0; k < 40 && pts.length < 16; k++) {
-    const a = k * 2.39996 + 0.4, d = Math.sqrt((k + 0.5) / 40) * 0.8;
-    const p = [Math.cos(a) * d, Math.sin(a) * d];
-    if (pts.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > 0.22)) pts.push(p);
-  }
-  pts.forEach(([x, z], k) => {
-    const l = M(LEAF_N, k % 2 ? '#5E8F2E' : '#4C7D26', { rim: 0.6, gloss: 0.3, line: 0.6 });
-    l.position.set(x, 0.08, z); l.rotation.set((r() - .5) * 0.4, r() * 6, (r() - .5) * 0.4); l.scale.set(0.55, 1, 1.15); top.add(l);
+  // salsiccia: briciole negli spazi liberi tra i ciuffi
+  const crumb = new THREE.IcosahedronGeometry(0.05, 1);
+  evenPoints(18, 0.76, 0.15, 23, leafPts.map(p => p).filter(() => true)).forEach(([x, z], i) => {
+    if (leafPts.some(q => Math.hypot(q[0] - x, q[1] - z) < 0.16)) return;
+    const s2 = M(crumb, i % 3 ? '#B97A60' : '#A9664D', { gloss: 0.3, rim: 0.5, line: 0.7 });
+    s2.position.set(x, 0.02, z); s2.scale.set(0.9 + r() * 0.7, 0.5 + r() * 0.25, 0.8 + r() * 0.6); s2.rotation.y = r() * 6; top.add(s2);
   });
   g.add(contactShadow(1.5));
   return g;
 };
-
 /* ---------- 2. CALZONE gratinato ---------- */
 const gratinTex = canvasTex(512, 512, (g, w, h) => {
   g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
@@ -1332,16 +1317,17 @@ const buildBeer = () => {
   const B = 0.05, H = 1.45;
   const rOut = (t) => 0.5 + 0.06 * t;
   // birra (dentro il vetro)
-  const beerGeo = new THREE.CylinderGeometry(rOut(0.78) - 0.05, rOut(0.08) - 0.05, H * 0.72, 48);
+  const HB = H - 0.28;
+  const beerGeo = new THREE.CylinderGeometry(rOut(0.9) - 0.05, rOut(0.08) - 0.05, HB, 48);
   const beer = M(beerGeo, '#F2AE3E', { gloss: 0.5, rim: 0.4, line: 0 });
-  beer.position.y = B + 0.14 + H * 0.36; g.add(beer);
+  beer.position.y = B + 0.14 + HB / 2; g.add(beer);
   // bollicine che salgono
   const bub = new THREE.SphereGeometry(0.022, 10, 8);
   const r = rand(31);
   for (let i = 0; i < 16; i++) {
     const m = new THREE.Mesh(bub, cel('#FFF3CF', { rim: 0 }));
     const a = r() * Math.PI * 2;
-    m.userData = { a, y: r(), k: 0.6 + r() * 0.6, y0: B + 0.2, y1: B + 0.14 + H * 0.7, r0: rOut(0.08) - 0.035, r1: rOut(0.78) - 0.035 };
+    m.userData = { a, y: r(), k: 0.6 + r() * 0.6, y0: B + 0.2, y1: B + 0.14 + HB - 0.06, r0: rOut(0.08) - 0.035, r1: rOut(0.88) - 0.035 };
     g.add(m); bubbleList.push(m);
   }
   // vetro: guscio trasparente con strisce di luce e contorno
@@ -1358,11 +1344,11 @@ const buildBeer = () => {
   const handle = M(new THREE.TorusGeometry(0.33, 0.075, 16, 40, Math.PI * 1.15), '#F3EEE2', { opacity: 0.8, stripe: 1, rim: 0.8, line: 1.1 });
   handle.rotation.z = -Math.PI / 2 - 0.08; handle.position.set(rOut(0.5) + 0.06, B + H * 0.52, 0); handle.renderOrder = 3; g.add(handle);
   // schiuma: una sola nuvola soffice a sbuffi che trabocca dal bordo, con colature a goccia
-  const fy = B + 0.14 + H * 0.72;
-  const FR = rOut(0.95) + 0.015;
+  const fy = B + H - 0.1;          // la schiuma copre il bordo del boccale
+  const FR = rOut(1) + 0.05;
   // strato di schiuma fine visto attraverso il vetro, tra birra e cappello
-  const band = M(new THREE.CylinderGeometry(rOut(0.9) - 0.045, rOut(0.82) - 0.045, 0.1, 48), '#FFF2D6', { rim: 0.3, line: 0 });
-  band.position.y = fy - 0.03; g.add(band);
+  const band = M(new THREE.CylinderGeometry(rOut(0.95) - 0.045, rOut(0.9) - 0.045, 0.1, 48), '#FFF2D6', { rim: 0.3, line: 0 });
+  band.position.y = fy - 0.04; g.add(band);
   const fr = rand(77), centers = [];
   for (let k = 0; k < 24; k++) { const a = fr() * Math.PI * 2, el = 0.05 + fr() * 1.3; centers.push(new THREE.Vector3(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el)).normalize()); }
   const fgeo = new THREE.SphereGeometry(1, 72, 36, 0, Math.PI * 2, 0, Math.PI * 0.62);
@@ -1382,14 +1368,14 @@ const buildBeer = () => {
   const puff = new THREE.SphereGeometry(1, 24, 16);
   const pr = rand(79);
   const addPuff = (x, y, z, r) => { const m = M(puff, '#FFF9EF', { map: foamTex, rim: 0.35, gloss: 0.2, line: 0.9, soft: 1 }); m.position.set(x, y, z); m.scale.set(r, r * 0.85, r); g.add(m); };
-  for (let k = 0; k < 13; k++) { const a = k / 13 * Math.PI * 2 + pr() * 0.3, rr = FR * (0.86 + pr() * 0.1); addPuff(Math.cos(a) * rr, fy + 0.1 + pr() * 0.05, Math.sin(a) * rr, 0.1 + pr() * 0.06); }
+  for (let k = 0; k < 13; k++) { const a = k / 13 * Math.PI * 2 + pr() * 0.3, rr = FR * (0.9 + pr() * 0.08); addPuff(Math.cos(a) * rr, fy + 0.07 + pr() * 0.05, Math.sin(a) * rr, 0.12 + pr() * 0.06); }
   for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 + pr(), rr = 0.18 + pr() * 0.14; addPuff(Math.cos(a) * rr, fy + 0.2 + pr() * 0.04, Math.sin(a) * rr, 0.11 + pr() * 0.05); }
   addPuff(-0.04, fy + 0.27, 0.02, 0.15);
   // colature: gocce che scendono lungo il vetro, sottili in alto e tonde in fondo
   const dripGeo = (len) => new THREE.LatheGeometry([[0.001, 0], [0.04, 0.012], [0.05, 0.04], [0.036, 0.09], [0.026, len * 0.6], [0.03, len]].map(([x, y]) => new THREE.Vector2(x, y)), 18);
   [[-1.0, 0.26], [0.35, 0.16], [2.1, 0.2]].forEach(([a, len]) => {
     const dr = M(dripGeo(len), '#FFF9EF', { rim: 0.3, line: 0.9, soft: 1 });
-    const rr = rOut(0.86) + 0.012;
+    const rr = rOut(0.97) + 0.015;
     dr.position.set(Math.cos(a) * rr, fy + 0.04 - len, Math.sin(a) * rr); g.add(dr);
   });
   g.add(contactShadow(0.95));
