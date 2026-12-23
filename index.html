@@ -235,7 +235,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 @media (min-width:760px){.cmp-open .menu-fab,.cmp-open .ctrl{opacity:0;pointer-events:none}}
 .menu-fab{position:absolute;z-index:5;right:var(--gx);bottom:calc(18px + env(safe-area-inset-bottom))}
 @media (max-width:759px){
-  .info{left:var(--gx);right:var(--gx);top:auto;bottom:calc(68px + env(safe-area-inset-bottom));transform:none;width:auto;text-align:center;justify-items:center;gap:.5rem}
+  .info{left:var(--gx);right:var(--gx);top:calc(66vh + 1.7rem);bottom:auto;transform:none;width:auto;text-align:center;justify-items:center;gap:.5rem;align-content:start}   /* ancorato in alto: la lunghezza della descrizione non sposta il titolo */
   .info__btns{height:40px;flex-wrap:nowrap;gap:.4rem}   /* sempre una riga: il titolo resta fermo */
   .info.swap{animation:swapm .55s var(--ease)}
   @keyframes swapm{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
