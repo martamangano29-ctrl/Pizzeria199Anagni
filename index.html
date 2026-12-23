@@ -379,7 +379,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
         <radialGradient id="dg" cx=".5" cy=".9" r=".8"><stop offset="0" stop-color="#783D43"/><stop offset="1" stop-color="#652A35"/></radialGradient></defs>
       <path d="M24 560V468C24 214 236 44 500 44S976 214 976 468V560Z" fill="url(#dg)"/>
       <path d="M60 560V470C60 236 254 82 500 82S940 236 940 470V560" fill="none" stroke="#783D43" stroke-width="2"/>
-      <g id="ringRot"><text font-family="Fraunces, Georgia, serif" font-size="40" font-weight="500" fill="#D66B36" letter-spacing="4"><textPath href="#ringPath" textLength="2470" lengthAdjust="spacing">IMPASTO ARTIGIANALE ◆ MATERIE PRIME FRESCHE ◆ FORNO ◆ PIAZZA CAVOUR ◆ ANAGNI ◆ PIZZERIA 199 ◆</textPath></text></g>
+      <g id="ringRot"></g>
     </svg>
   </div>
   <canvas id="gl" tabindex="0" aria-label="Giostra 3D: pizza, calzone, bibita, dolce e pizza da comporre. Usa le frecce per girarla."></canvas>
@@ -1591,7 +1591,10 @@ const slots = MODELS.map((cfg, i) => {
   const shadows = proc.children.filter(c => c.material === shadowMat);
   shadows.forEach(s => tilt.add(s));
   spin.add(proc); tilt.add(spin); slot.add(tilt); scene.add(slot);
-  return { slot, tilt, spin, proc, cfg, angle: i * 1.3 };
+  // ogni piatto si abbassa di metà della sua altezza: così il centro visivo di tutti cade allo stesso punto
+  const bb = new THREE.Box3().setFromObject(proc), hgt = bb.max.y - Math.max(0, bb.min.y);
+  const yOff = -Math.max(0, hgt - 0.35) * 0.5;
+  return { slot, tilt, spin, proc, cfg, angle: i * 1.3, yOff };
 });
 window.PizzaComposer && window.PizzaComposer.subscribe((d) => setToppings(d.ingredients));
 
@@ -1677,7 +1680,7 @@ const frame = () => {
   slots.forEach((s, i) => {
     const th = (i - rot) * Math.PI * 2 / MODELS.length;
     const f = Math.pow(Math.max(0, Math.cos(th)), 2.5);   // 1 = davanti
-    s.slot.position.set(Math.sin(th) * R * (mobile() ? 1.05 : 0.66), -0.15 + f * 0.15 + (rm ? 0 : Math.sin(t * 1.3 + i) * 0.03 * f), (Math.cos(th) - 1) * R * (mobile() ? 1 : 1.25));
+    s.slot.position.set(Math.sin(th) * R * (mobile() ? 1.05 : 0.66), -0.15 + f * 0.15 + s.yOff * (0.5 + 0.5 * f) + (rm ? 0 : Math.sin(t * 1.3 + i) * 0.03 * f), (Math.cos(th) - 1) * R * (mobile() ? 1 : 1.25));
     s.slot.scale.setScalar(0.5 + 0.5 * f);
     // rotazione propria: lenta in attesa, più veloce mentre la giostra gira
     s.angle += dt * (rm ? 0 : 0.22) + vel * dt * 2.4;
