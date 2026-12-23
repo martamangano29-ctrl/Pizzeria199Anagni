@@ -84,8 +84,8 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .hdr>*{pointer-events:auto}
 .hdr__about{justify-self:start}
 .hdr__book{justify-self:end}
-.dots{display:inline-grid;grid-template-columns:repeat(3,4px);gap:3px}
-.dots i{width:4px;height:4px;border-radius:50%;background:currentColor}
+.burger{display:inline-grid;gap:3px;width:14px}
+.burger i{display:block;height:2px;border-radius:2px;background:currentColor}
 .logo{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1;color:var(--bx-deep);transition:color .3s}
 .logo b{font-family:var(--serif);font-weight:600;font-size:1.55rem;letter-spacing:-.01em}
 .logo b span{color:var(--terra);font-style:italic}
@@ -128,7 +128,10 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .about__body p{font-size:.95rem;color:var(--bx-wine);margin-bottom:.8rem}
 .about__map{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--sand);border:1px solid var(--bronze);margin-bottom:1rem}
 .about__map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.45) saturate(.85) hue-rotate(-12deg) contrast(.95)}
-.about__map span{position:absolute;inset:0;display:grid;place-items:center;font-size:.8rem;color:var(--bx-wine)}
+.about__mapart{position:absolute;inset:0;display:block;color:inherit;text-decoration:none}
+.about__mapart svg{width:100%;height:100%;display:block}
+.about__mapcta{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:var(--bx-deep);color:var(--cream);font-size:.68rem;font-weight:700;padding:.3rem .7rem;border-radius:99px;white-space:nowrap}
+.about__map iframe{z-index:1}
 .facts{margin:0;display:grid;gap:0}
 .facts div{display:grid;grid-template-columns:8.2rem 1fr;gap:.6rem;padding:.6rem 0;border-top:1px solid rgba(184,138,105,.4);font-size:.9rem}
 .facts dt{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);padding-top:.2rem}
@@ -239,7 +242,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   .info__btns{justify-content:center}
   .info__btns .pill{min-height:40px;padding:.5rem .95rem;font-size:.68rem}
   .side,.menu-fab,.arrow{display:none}
-  .stage-hint{top:calc(var(--hh) + 8px);bottom:auto;color:var(--bx-warm)}
+  .stage-hint{top:auto;bottom:calc(34vh - 2.1rem);color:var(--bx-warm);font-size:.6rem;letter-spacing:.16em}
   .dots5 button::before{background:rgba(120,61,67,.35)}
   .cmp-open .info,.cmp-open .ctrl{display:none}
 }
@@ -303,7 +306,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 <!-- ================= HEADER ================= -->
 <header class="hdr" id="hdr">
   <button class="pill hdr__about" id="aboutBtn" type="button" aria-expanded="false" aria-controls="about">
-    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Chi siamo
+    <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Chi siamo
   </button>
   <a class="logo" href="./" aria-label="Pizzeria 199, Anagni"><b data-brand>Pizzeria <span>199</span></b><small>Anagni</small></a>
   <button class="pill pill--orange hdr__book" id="bookBtn" type="button" aria-haspopup="dialog"><span class="book-long">Prenota un tavolo</span><span class="book-short">Prenota</span></button>
@@ -325,7 +328,19 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
     </section>
     <section role="tabpanel" id="ap-2" aria-labelledby="at-2" hidden>
       <h3>Dove siamo</h3>
-      <div class="about__map" id="aboutMap"><span>Mappa in caricamento…</span></div>
+      <div class="about__map" id="aboutMap"><a class="about__mapart" href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Vittorio%20Emanuele%20199%2C%20Piazza%20Cavour%2C%2003012%20Anagni%20(FR)%2C%20Italia" target="_blank" rel="noopener" aria-label="Apri la posizione di Pizzeria 199 su Google Maps">
+        <svg viewBox="0 0 320 200" aria-hidden="true">
+          <rect width="320" height="200" fill="#E7D5BF"/>
+          <g fill="#D8C1A7"><rect x="14" y="14" width="70" height="52" rx="6"/><rect x="96" y="10" width="86" height="58" rx="6"/><rect x="196" y="16" width="110" height="50" rx="6"/><rect x="10" y="132" width="96" height="56" rx="6"/><rect x="190" y="132" width="120" height="58" rx="6"/></g>
+          <path d="M-10 100 C60 92 110 104 160 100 S270 94 330 102" stroke="#F3E9DC" stroke-width="26" fill="none" stroke-linecap="round"/>
+          <path d="M-10 100 C60 92 110 104 160 100 S270 94 330 102" stroke="#B88A69" stroke-width="1.2" stroke-dasharray="6 7" fill="none"/>
+          <rect x="118" y="114" width="64" height="54" rx="8" fill="#F3E9DC" stroke="#B88A69"/>
+          <text x="150" y="146" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" font-weight="700" fill="#783D43">Piazza Cavour</text>
+          <text x="262" y="90" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" font-weight="700" fill="#652A35">Via Vittorio Emanuele</text>
+          <g transform="translate(150 98)"><ellipse cx="0" cy="4" rx="10" ry="3.5" fill="#652A35" opacity=".25"/><path d="M0 2 C-14 -14 -14 -36 0 -36 S14 -14 0 2Z" fill="#D66B36" stroke="#421521" stroke-width="1.5"/><text x="0" y="-21" text-anchor="middle" font-family="Fraunces,serif" font-size="9" font-weight="700" fill="#F3E9DC">199</text></g>
+        </svg>
+        <span class="about__mapcta">Tocca per aprire in Google Maps</span>
+      </a></div>
       <dl class="facts">
         <div><dt>Indirizzo</dt><dd>Via Vittorio Emanuele 199, Piazza Cavour, 03012 Anagni (FR)</dd></div>
         <div><dt>Orari</dt><dd>Giovedì – Domenica 18:00 – 23:30<br>Lunedì, martedì e mercoledì: chiuso.</dd></div>
@@ -336,12 +351,9 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
       <h3>Info &amp; contatti</h3>
       <dl class="facts">
         <div><dt>Telefono e WhatsApp</dt><dd><a href="tel:+393896256897">389 625 6897</a> · <a href="https://wa.me/393896256897" target="_blank" rel="noopener">scrivi su WhatsApp</a></dd></div>
-        <!-- DA COMPLETARE: email -->
-        <div><dt>Email</dt><dd><span class="ph">[email da inserire]</span></dd></div>
+                <div><dt>Email</dt><dd><a href="mailto:pizzeria199m@gmail.com">pizzeria199m@gmail.com</a></dd></div>
         <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/pizzeria_199/" target="_blank" rel="noopener">@pizzeria_199</a></dd></div>
         <div><dt>Indirizzo</dt><dd>Via Vittorio Emanuele 199, Piazza Cavour, 03012 Anagni (FR), Italia</dd></div>
-        <!-- DA COMPLETARE: ragione sociale -->
-        <div><dt>Ragione sociale</dt><dd><span class="ph">[Ragione Sociale da inserire]</span></dd></div>
         <div><dt>Partita IVA</dt><dd>03340820608</dd></div>
         <div><dt>Orari</dt><dd>Giovedì – Domenica 18:00 – 23:30</dd></div>
       </dl>
@@ -380,7 +392,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
     <p>Giovedì – Domenica<br>18:00 – 23:30</p>
   </aside>
 
-  <p class="stage-hint" id="hint">Scorri, trascina o tocca per far girare</p>
+  <p class="stage-hint" id="hint"><span aria-hidden="true">←</span> Scorri per far girare i piatti <span aria-hidden="true">→</span></p>
   <nav class="ctrl" aria-label="Scegli il modello">
     <button class="arrow" type="button" id="prevBtn" aria-label="Precedente"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2 4 7l5 5"/></svg></button>
     <div class="dots5" id="dots5"></div>
@@ -516,7 +528,7 @@ const Stage = (() => {
     dotsBox.append(b); return b;
   });
 
-  const hideHint = () => hint.classList.add('off');
+  const hideHint = () => {};   // l'indicazione resta sempre visibile
   const nudge = (d) => { st.target = Math.round(st.target) + d; hideHint(); };
   // va all'elemento i scegliendo il verso più corto
   const go = (i) => { const cur = Math.round(st.target); let d = mod(i - mod(cur)); if (d > N / 2) d -= N; st.target = cur + d; hideHint(); };
@@ -695,6 +707,8 @@ const About = (() => {
   let mapLoaded = false;
   const loadMap = () => {
     if (mapLoaded) return; mapLoaded = true;
+    // dentro un'anteprima incorniciata Google Maps viene bloccato: resta la mappa disegnata
+    try { if (window.self !== window.top) return; } catch (e) { return; }
     const f = document.createElement('iframe');
     f.title = 'Mappa: Pizzeria 199, Via Vittorio Emanuele 199, Piazza Cavour, Anagni';
     f.loading = 'lazy';
