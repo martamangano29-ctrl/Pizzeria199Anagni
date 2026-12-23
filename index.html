@@ -229,6 +229,8 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .arrow svg{width:14px;height:14px}
 .stage-hint{position:absolute;z-index:5;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,233,220,.85);white-space:nowrap;transition:opacity .6s;pointer-events:none}
 .stage-hint.off{opacity:0}
+.toast{position:fixed;z-index:100;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);max-width:calc(100% - 32px);background:var(--bx-deep);color:var(--cream);font-size:.85rem;font-weight:600;padding:.7rem 1.1rem;border-radius:14px;box-shadow:0 8px 24px rgba(66,21,33,.3);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 .cmp-open .info,.cmp-open .side,.cmp-open .stage-hint{opacity:0;pointer-events:none;transition:opacity .3s}
 @media (min-width:760px){.cmp-open .menu-fab,.cmp-open .ctrl{opacity:0;pointer-events:none}}
 .menu-fab{position:absolute;z-index:5;right:var(--gx);bottom:calc(18px + env(safe-area-inset-bottom))}
@@ -968,6 +970,23 @@ const h = location.hash.slice(1);
 if (h === 'menu') Menu.show('classiche');
 else if (h === 'prenota') Booking.open();
 else if (h === 'componi') Sheets.open('cmp');
+})();
+
+/* Telefono: dentro un'anteprima incorniciata i link tel: vengono bloccati,
+   quindi lì il tocco copia il numero e lo dice. Sul sito vero parte la chiamata. */
+(() => {
+  let framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if (!framed) return;
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t);
+  let timer;
+  const say = (msg) => { t.textContent = msg; t.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('on'), 3200); };
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest('a[href^="tel:"]'); if (!a) return;
+    e.preventDefault();
+    const num = '389 625 6897';
+    try { await navigator.clipboard.writeText('+39 ' + num); say('Numero copiato: ' + num + '. Incollalo nel telefono per chiamare.'); }
+    catch (err) { say('Chiama il ' + num); }
+  });
 })();
 </script>
 <script type="importmap">
